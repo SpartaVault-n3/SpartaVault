@@ -1,7 +1,7 @@
 # Sparta Vault
 
-A password manager for Windows 11. Your passwords stay in one encrypted file that you keep: on your computer, in a folder you
-choose, or on your own WebDAV server. There is no Sparta account and no Sparta cloud.
+A password manager for Windows 11. Your passwords stay in one encrypted file that you keep: on your computer, in a
+folder that OneDrive, Google Drive, Dropbox or a similar service synchronizes, or on your own WebDAV server. There is no Sparta account and no Sparta cloud.
 
 **Status: Public Preview.** Version 1.2.0 is the first public version. Please tell us what does not work.
 
@@ -13,6 +13,8 @@ choose, or on your own WebDAV server. There is no Sparta account and no Sparta c
 - Generate passwords and passphrases, and see which ones are reused, short or expired.
 - Find entries by search, tags, groups, Favorites and an Archive.
 - Use the same vault on several computers through your own WebDAV server, with an encrypted copy for offline use.
+- Or keep the vault in a folder of OneDrive, Google Drive, Dropbox or iCloud Drive: the service copies the encrypted file to your other
+  computers. [How it works](docs/FAQ.md#can-i-keep-my-vault-in-onedrive-google-drive-or-dropbox)
 - Go back to an earlier version of an entry or of the whole vault.
 - Bring entries in from 1Password or a CSV file, and take them out again whenever you want.
 

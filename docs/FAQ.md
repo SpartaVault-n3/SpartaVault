@@ -73,6 +73,22 @@ The Archive keeps entries that you still want but rarely need. The Recycle bin h
 Yes. The program uses a connection only for a WebDAV server you set up and, if you turn them on, for website icons. Windows itself has connections of its
 own, for example to check new program files. The [privacy policy](../PRIVACY.md) lists the details.
 
+### Can I keep my vault in OneDrive, Google Drive or Dropbox?
+
+Yes. Create the vault in a folder on your computer that the service's own Windows app synchronizes, or put an existing `.kdbx` file there and open it with
+**Add Existing Vault**. iCloud Drive and similar services work the same way. Sparta Vault does not connect to the service and does not need your
+sign-in: the service's app copies the file, which is encrypted.
+
+- **Keep the file on the computer.** In the service's app, choose to keep it available offline.
+- **Use one computer at a time.** Save, lock the vault, and wait until the service's app has finished before you open it on another computer.
+- **Changes from another computer** appear when you unlock the vault again. Before each save, Sparta Vault checks the file. If it was changed
+  elsewhere, it does not overwrite it: **the change you were saving is not kept.** Lock and unlock the vault, then make that change again.
+- **"Conflict" copies** that the service's app creates are not combined for you. Only a [WebDAV server](USER-GUIDE.md#8-use-a-vault-on-several-computers)
+  combines changes entry by entry.
+- **Do not keep the key file in the same service**, and still make [independent backups](USER-GUIDE.md#11-back-up-your-vault).
+
+We have not tested every service and its app.
+
 ### What happens if synchronization fails?
 
 Your changes are already saved, encrypted, on your computer. Sparta Vault tries again, or you select **Synchronize**. If two devices changed the same

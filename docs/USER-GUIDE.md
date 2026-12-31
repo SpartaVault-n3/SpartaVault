@@ -193,6 +193,24 @@ computer is lost, and they open only with the master password and key file of th
 
 ## 8. Use a vault on several computers
 
+There are two ways:
+
+- **A cloud-synced folder** of OneDrive, Google Drive, Dropbox, iCloud Drive or a similar service. Simple, for one computer at a time.
+- **A WebDAV server** of your own. Sparta Vault combines the changes of several computers entry by entry.
+
+### A cloud-synced folder
+
+Install the service's own Windows app. Then create the vault with **A cloud-synced folder**, or select **Add Existing Vault** and open a `.kdbx` file that
+is already in that folder. The service's app copies the encrypted file; Sparta Vault does not connect to the service. Keep the file available offline.
+
+Save, lock the vault, and wait until the service's app has finished before you open the vault on another computer. Otherwise that app may create a second
+"conflict" copy, which Sparta Vault does not combine for you. Changes from another computer appear when you unlock the vault again.
+
+If the file was changed elsewhere while your vault was open, Sparta Vault does not overwrite it, and the change you were saving is not kept. Lock and unlock
+the vault, then make that change again.
+
+### A WebDAV server
+
 You need a WebDAV server with an `https://` address. Sparta Vault does not provide one. Choose **A WebDAV server** when you create a
 vault, or **Add Existing Vault** and then the WebDAV choice for a vault that is already there. You can let Sparta Vault store the server password for your
 Windows account.
@@ -207,9 +225,6 @@ Windows account.
 **Limit to know.** If another device writes to the server in the short moment between Sparta Vault's last check and its upload, that
 change can be overwritten. Sparta Vault checks every upload afterwards and keeps recovery copies. Avoid saving on two devices in the same
 second.
-
-For a vault in a **cloud-synced folder**, the cloud app moves the file. Wait until it has finished before you open the vault on another
-computer. Otherwise that app may create a second "conflict" copy, which Sparta Vault does not combine for you.
 
 ## 9. Bring entries in
 
