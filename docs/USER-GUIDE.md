@@ -66,7 +66,7 @@ A vault is one encrypted file (`.kdbx`) that holds all your entries. Select **Ne
 
 1. **Vault:** give it a name.
 2. **Storage:** choose where the file lives.
-   - **This computer:** a folder on this computer.
+   - **This computer:** a folder on this computer, or on a network drive that Windows can open.
    - **A cloud-synced folder:** a folder of OneDrive, Google Drive, Dropbox or iCloud Drive. That app copies the encrypted file.
    - **A WebDAV server:** your own server. See [chapter 8](#8-use-a-vault-on-several-computers).
 3. **Authentication:** choose a master password, and a key file if you want one. See [chapter 4](#4-master-password-key-file-and-windows-hello).
@@ -193,9 +193,10 @@ computer is lost, and they open only with the master password and key file of th
 
 ## 8. Use a vault on several computers
 
-There are two ways:
+There are three ways:
 
 - **A cloud-synced folder** of OneDrive, Google Drive, Dropbox, iCloud Drive or a similar service. Simple, for one computer at a time.
+- **A network drive,** such as a shared folder on another computer or on a NAS. Also for one computer at a time, and only while it is connected.
 - **A WebDAV server** of your own. Sparta Vault combines the changes of several computers entry by entry.
 
 ### A cloud-synced folder
@@ -208,6 +209,15 @@ Save, lock the vault, and wait until the service's app has finished before you o
 
 If the file was changed elsewhere while your vault was open, Sparta Vault does not overwrite it, and the change you were saving is not kept. Lock and unlock
 the vault, then make that change again.
+
+### A network drive
+
+First make sure that Windows can open the folder, with a drive letter (`Z:\Vaults`) or as a network path (`\\server\share\Vaults`). Then create the vault
+with **This computer** and choose that folder, or select **Add Existing Vault** and open a `.kdbx` file that is already there.
+
+All computers open the same file, so nothing has to be copied. Sparta Vault keeps no offline copy of it: without the network drive, you cannot open or
+save the vault. Save and lock the vault before you open it on another computer. If the file was changed elsewhere while your vault was open, the same
+applies as for a cloud-synced folder: Sparta Vault does not overwrite it, and the change you were saving is not kept.
 
 ### A WebDAV server
 
@@ -272,7 +282,7 @@ master password.
 
 **To restore,** copy the file to your computer and select **Add Existing Vault**.
 
-A vault on a server or in a cloud folder is not a backup by itself: a mistake travels to every copy.
+A vault on a server, on a network drive or in a cloud folder is not a backup by itself: a mistake travels to every copy.
 
 ## 12. Settings
 

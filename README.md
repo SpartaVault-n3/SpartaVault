@@ -16,7 +16,8 @@ The setup file is not code-signed yet, so Windows may show a warning. Check the 
 ## About Sparta Vault
 
 Sparta Vault is a password manager for Windows 11. Your passwords stay in one encrypted file that you keep: on your computer, in a
-folder that OneDrive, Google Drive, Dropbox or a similar service synchronizes, or on your own WebDAV server. There is no Sparta account and no Sparta cloud.
+folder that OneDrive, Google Drive, Dropbox or a similar service synchronizes, on a network drive, or on your own WebDAV server. There is no Sparta
+account and no Sparta cloud.
 
 **Status: Public Preview.** Version 1.2.0 is the first public version. Please tell us what does not work.
 
@@ -30,6 +31,8 @@ folder that OneDrive, Google Drive, Dropbox or a similar service synchronizes, o
 - Use the same vault on several computers through your own WebDAV server, with an encrypted copy for offline use.
 - Or keep the vault in a folder of OneDrive, Google Drive, Dropbox or iCloud Drive: the service copies the encrypted file to your other
   computers. [How it works](docs/FAQ.md#can-i-keep-my-vault-in-onedrive-google-drive-or-dropbox)
+- Or keep the vault on a network drive, for example a shared folder on another computer or on a NAS.
+  [How it works](docs/FAQ.md#can-i-keep-my-vault-on-a-network-drive-or-a-nas)
 - Go back to an earlier version of an entry or of the whole vault.
 - Bring entries in from 1Password or a CSV file, and take them out again whenever you want.
 
@@ -60,7 +63,9 @@ page, and GitHub sends you a message.
 
 ## Works with other apps
 
-Vaults use the open KDBX 4 format. Exchange of vaults was tested with KeePassXC 2.8.0 and KeePass 2.62. Strongbox was used
+Vaults use the open KDBX 4 format. Exchange of vaults was tested with
+[KeePassXC 2.8.0](https://github.com/keepassxreboot/keepassxc/releases/tag/2.8.0) and
+[KeePass 2.62](https://keepass.info/news/n261104_2.62.html) ([source code](https://sourceforge.net/projects/keepass/)). Strongbox was used
 regularly for several weeks, but not tested extensively. Other KDBX apps may work but were not tested with this version.
 
 **iPhone, iPad and Mac:** in the opinion of this project, Strongbox is a great option there. Get it from the
@@ -74,6 +79,22 @@ Strongbox or any other project or company named here.
 Sparta Vault was developed with substantial assistance from OpenAI ChatGPT, OpenAI Codex, Anthropic Claude and Claude Code. Its creator
 serves as product owner, system architect and active contributor, reviews AI-generated code and approves each release. Neither company sponsors,
 endorses, audits or supports it. **The program itself uses no AI service.** [Read more](AI-DEVELOPMENT.md)
+
+## Acknowledgements
+
+Sparta Vault builds on the work of others. Thank you to:
+
+- **[KeePass](https://keepass.info/)**, Dominik Reichl and contributors: for the KDBX file format and its public description.
+- **[KeePassXC](https://github.com/keepassxreboot/keepassxc)** and its team: for an excellent independent app to test our vaults with.
+- **[Strongbox](https://github.com/strongbox-password-safe/Strongbox)** and **[KeePassium](https://github.com/keepassium/KeePassium)**: for showing how
+  good KDBX apps can be on Apple devices.
+- **[Bouncy Castle](https://www.bouncycastle.org/)**: for the C# cryptography library that provides Argon2, ChaCha20 and Salsa20 in Sparta Vault.
+- **[Electronic Frontier Foundation](https://www.eff.org/dice)** and Joseph Bonneau: for the word list behind our passphrases.
+- **Microsoft and the .NET community**: for [.NET](https://github.com/dotnet/runtime) and the
+  [Windows App SDK with WinUI](https://github.com/microsoft/WindowsAppSDK).
+
+Only Bouncy Castle, the word list and the Microsoft components are part of the program. Versions and licenses are in the
+[third-party notices](THIRD-PARTY-NOTICES.md).
 
 ## Source code, license and policies
 

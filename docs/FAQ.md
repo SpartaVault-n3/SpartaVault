@@ -34,7 +34,7 @@ No. It uses the same open file format and is an independent project.
 
 ### Where are my passwords stored?
 
-In the vault file, in the place you chose: your computer, a cloud folder or your own WebDAV server. We never receive it. For a vault on a WebDAV server, an
+In the vault file, in the place you chose: your computer, a cloud folder, a network drive or your own WebDAV server. We never receive it. For a vault on a WebDAV server, an
 encrypted copy is also on your computer.
 
 ### Does Sparta Vault send my passwords to OpenAI or Anthropic?
@@ -73,7 +73,8 @@ The Archive keeps entries that you still want but rarely need. The Recycle bin h
 ### Can Sparta Vault work without internet access?
 
 Yes. The program uses a connection only for a WebDAV server you set up and, if you turn them on, for website icons. Windows itself has connections of its
-own, for example to check new program files. The [privacy policy](../PRIVACY.md) lists the details.
+own, for example to check new program files. The [privacy policy](../PRIVACY.md) lists the details. A vault on a network drive needs the connection to
+that drive, but not the internet.
 
 ### Where can I keep my vault, and does it synchronize?
 
@@ -81,6 +82,7 @@ own, for example to check new program files. The [privacy policy](../PRIVACY.md)
 | --- | --- | --- |
 | On this computer only | Nobody | No |
 | In a folder of OneDrive, Google Drive, Dropbox, iCloud Drive or a similar service | That service's own app | No. For Sparta Vault it is an ordinary file |
+| On a network drive, such as a shared folder on another computer or a NAS | Nobody: every computer opens the same file | No. For Sparta Vault it is an ordinary file |
 | On your own WebDAV server | Sparta Vault | **Yes** |
 
 Everything about **Synchronize**, synchronization errors and choosing between two versions is only for a vault on a WebDAV server. It has
@@ -100,13 +102,28 @@ Vault**. Sparta Vault does not connect to the service and does not need your sig
 
 We have not tested every service and its app.
 
+### Can I keep my vault on a network drive or a NAS?
+
+Yes. Use a folder that Windows can open, either with a drive letter (`Z:\Vaults`) or as a network path (`\\server\share\Vaults`). When you create a vault,
+choose **This computer** and then that folder. For a `.kdbx` file that is already there, use **Add Existing Vault**. Windows makes the connection and
+signs in to the network drive; Sparta Vault does not ask for that password.
+
+- **There is no offline copy.** Without a connection to the network drive, you cannot open or save the vault. If you need that, use a
+  [WebDAV server](#only-for-vaults-on-a-webdav-server), which many NAS devices also offer.
+- **Use one computer at a time.** Save and lock the vault before you open it on another computer.
+- **If the file was changed on another computer while your vault was open,** Sparta Vault does not overwrite it, and **the change you were saving is not
+  kept.** Lock and unlock the vault, then make that change again.
+- **Do not keep the key file on the same network drive**, and still make [independent backups](USER-GUIDE.md#11-back-up-your-vault).
+
+We have not tested every NAS and server.
+
 ### Can I share vaults with my family?
 
 Yes. Everybody needs the same master password and key file. There are no separate permissions for each person: who can open the vault can read and change
 everything in it. A good way is one vault for the family and one for each person.
 
 If several people change the vault, keep it on a [WebDAV server](#only-for-vaults-on-a-webdav-server), where Sparta Vault combines the changes. In a shared
-cloud folder, only one person at a time should have it open.
+cloud folder or on a network drive, only one person at a time should have it open.
 
 ### I have an iPhone, iPad or Mac. Which app can I use there?
 
@@ -143,7 +160,7 @@ It keeps passkey data that is already in a vault, but cannot sign in with a pass
 
 ## Only for vaults on a WebDAV server
 
-If your vault is only on your computer or in a cloud folder, you can skip this section.
+If your vault is only on your computer, in a cloud folder or on a network drive, you can skip this section.
 
 ### When does Sparta Vault synchronize?
 
@@ -235,6 +252,7 @@ the same WebDAV server, whoever gets in there has both.
 | Vault | Key file: good | Key file: not good |
 | --- | --- | --- |
 | In a cloud folder | On each computer, outside every synchronized folder | In the same cloud service |
+| On a network drive | On each computer | On the same network drive |
 | On a WebDAV server | On each computer | On the same server |
 | On this computer | On a USB drive | In the same folder |
 
