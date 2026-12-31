@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- 1.1.9: arithmetic on sizes and positions from untrusted files fails instead of wrapping. -->
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="BouncyCastle.Cryptography" Version="[2.7.0]" />
+    <InternalsVisibleTo Include="Sparta.Core" />
+    <InternalsVisibleTo Include="Sparta.Verification" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,193 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style x:Key="SpartaScreenTitle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="28"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="SpartaSectionTitle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="SpartaSupportingText" TargetType="TextBlock">
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+        <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+    <Style x:Key="SpartaCard" TargetType="Border">
+        <Setter Property="Padding" Value="16"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}"/>
+        <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}"/>
+    </Style>
+    <!-- Pop-up screens (Settings, Vault Settings): a card over the dimmed workspace. Theme resources follow the window theme. -->
+    <Style x:Key="SpartaPopupCard" TargetType="Border">
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="{ThemeResource SurfaceStrokeColorDefaultBrush}"/>
+        <Setter Property="Background" Value="{ThemeResource SolidBackgroundFillColorBaseBrush}"/>
+    </Style>
+    <Style x:Key="SpartaVaultTile" TargetType="Border">
+        <Setter Property="Width" Value="38"/>
+        <Setter Property="Height" Value="38"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}"/>
+    </Style>
+    <Style x:Key="SpartaPopupBackdrop" TargetType="Grid">
+        <Setter Property="Background" Value="{ThemeResource SmokeFillColorDefaultBrush}"/>
+    </Style>
+    <Style x:Key="SpartaMeterTrack" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource ControlStrongFillColorDisabledBrush}"/>
+    </Style>
+    <Style x:Key="SpartaGripDot" TargetType="Rectangle">
+        <Setter Property="Fill" Value="{ThemeResource TextFillColorTertiaryBrush}"/>
+    </Style>
+    <!-- Entry History comparison table: a header band and rows separated by a hairline. -->
+    <Style x:Key="SpartaTableHeader" TargetType="Border">
+        <Setter Property="Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}"/>
+        <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+        <Setter Property="CornerRadius" Value="4,4,0,0"/>
+    </Style>
+    <Style x:Key="SpartaTableRow" TargetType="Border">
+        <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}"/>
+        <Setter Property="BorderThickness" Value="0,0,0,1"/>
+    </Style>
+    <Style x:Key="SpartaHealthNeutral" TargetType="FontIcon">
+        <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+    </Style>
+    <Style x:Key="SpartaHealthGood" TargetType="FontIcon">
+        <Setter Property="Foreground" Value="{ThemeResource SystemFillColorSuccessBrush}"/>
+    </Style>
+    <Style x:Key="SpartaHealthAttention" TargetType="FontIcon">
+        <Setter Property="Foreground" Value="{ThemeResource SystemFillColorCautionBrush}"/>
+    </Style>
+    <!-- Password Health severity: critical (red), caution (amber) and attention (accent) system colours. -->
+    <Style x:Key="SpartaSeverityHigh" TargetType="FontIcon">
+        <Setter Property="Foreground" Value="{ThemeResource SystemFillColorCriticalBrush}"/>
+    </Style>
+    <Style x:Key="SpartaSeverityMedium" TargetType="FontIcon">
+        <Setter Property="Foreground" Value="{ThemeResource SystemFillColorCautionBrush}"/>
+    </Style>
+    <Style x:Key="SpartaSeverityLow" TargetType="FontIcon">
+        <Setter Property="Foreground" Value="{ThemeResource SystemFillColorAttentionBrush}"/>
+    </Style>
+    <Style x:Key="SpartaHealthWarning" TargetType="Border">
+        <Setter Property="Padding" Value="12,10"/>
+        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="{ThemeResource SystemFillColorCautionBrush}"/>
+        <Setter Property="Background" Value="{ThemeResource SystemFillColorCautionBackgroundBrush}"/>
+    </Style>
+    <Style x:Key="SpartaAccentIcon" TargetType="FontIcon">
+        <Setter Property="Foreground" Value="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+    </Style>
+    <Style x:Key="SpartaPrimaryAction" TargetType="Button" BasedOn="{StaticResource AccentButtonStyle}">
+        <Setter Property="Padding" Value="16,8"/>
+        <Setter Property="MinHeight" Value="36"/>
+    </Style>
+    <Style x:Key="SpartaSecondaryAction" TargetType="Button">
+        <Setter Property="Padding" Value="14,8"/>
+        <Setter Property="MinHeight" Value="36"/>
+    </Style>
+    <!-- Archived entry marker on an entry tile (list and detail): a small box glyph in the tile's lower-right corner,
+         on a solid surface with a border so it stays readable over any tint or website icon. Each use sets a tooltip
+         and an automation name. -->
+    <Style x:Key="SpartaArchiveBadge" TargetType="Border">
+        <Setter Property="Width" Value="18"/>
+        <Setter Property="Height" Value="18"/>
+        <Setter Property="CornerRadius" Value="9"/>
+        <Setter Property="HorizontalAlignment" Value="Right"/>
+        <Setter Property="VerticalAlignment" Value="Bottom"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="{ThemeResource ControlStrokeColorDefaultBrush}"/>
+        <Setter Property="Background" Value="{ThemeResource SolidBackgroundFillColorBaseBrush}"/>
+        <Setter Property="IsHitTestVisible" Value="True"/>
+    </Style>
+
+    <!-- Flat icon buttons for entry actions: no raised border at rest, the standard hover and pressed fill. Each use sets
+         a tooltip and an automation name, since the icon alone carries no text. -->
+    <Style x:Key="SpartaIconButton" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="8,6"/>
+        <Setter Property="MinWidth" Value="34"/>
+        <Setter Property="MinHeight" Value="32"/>
+        <Setter Property="FontFamily" Value="{ThemeResource SymbolThemeFontFamily}"/>
+        <Setter Property="FontSize" Value="15"/>
+    </Style>
+    <Style x:Key="SpartaIconToggle" TargetType="ToggleButton" BasedOn="{StaticResource DefaultToggleButtonStyle}">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="8,6"/>
+        <Setter Property="MinWidth" Value="34"/>
+        <Setter Property="MinHeight" Value="32"/>
+        <Setter Property="FontFamily" Value="{ThemeResource SymbolThemeFontFamily}"/>
+        <Setter Property="FontSize" Value="15"/>
+    </Style>
+    <!-- 1.1.6 tags: a chip is a rounded label; in the entry view it is a button that filters the list by its tag. -->
+    <Style x:Key="SpartaTagChip" TargetType="Border">
+        <Setter Property="CornerRadius" Value="13"/>
+        <Setter Property="Padding" Value="10,2,4,2"/>
+        <Setter Property="MinHeight" Value="26"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="BorderBrush" Value="{ThemeResource ControlStrokeColorDefaultBrush}"/>
+        <Setter Property="Background" Value="{ThemeResource SubtleFillColorSecondaryBrush}"/>
+    </Style>
+    <Style x:Key="SpartaTagButton" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+        <Setter Property="CornerRadius" Value="13"/>
+        <Setter Property="Padding" Value="10,3"/>
+        <Setter Property="MinHeight" Value="26"/>
+        <Setter Property="FontSize" Value="12"/>
+    </Style>
+    <Style x:Key="SpartaIconDropDown" TargetType="DropDownButton">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="8,6"/>
+        <Setter Property="MinHeight" Value="32"/>
+        <Setter Property="FontFamily" Value="{ThemeResource SymbolThemeFontFamily}"/>
+        <Setter Property="FontSize" Value="15"/>
+    </Style>
+    <!-- 1.2.0: the opening screen's progress. A light that glides along a slim track; Foreground and Background are set in code from
+         the background's colours. Runs only while IsIndeterminate is set. -->
+    <Style x:Key="SpartaOpeningProgress" TargetType="ProgressBar">
+        <Setter Property="Width" Value="280"/>
+        <Setter Property="Height" Value="4"/>
+        <Setter Property="MinHeight" Value="4"/>
+        <Setter Property="HorizontalAlignment" Value="Center"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Foreground" Value="{ThemeResource AccentFillColorDefaultBrush}"/>
+        <Setter Property="Background" Value="{ThemeResource ControlStrongFillColorDisabledBrush}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ProgressBar">
+                    <Grid x:Name="LayoutRoot" Width="280" Height="4">
+                        <Grid.Clip><RectangleGeometry Rect="0,0,280,4"/></Grid.Clip>
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal"/>
+                                <VisualState x:Name="Determinate"/>
+                                <VisualState x:Name="Indeterminate">
+                                    <Storyboard RepeatBehavior="Forever">
+                                        <DoubleAnimation Storyboard.TargetName="GlideMove" Storyboard.TargetProperty="X" From="-130" To="280" Duration="0:0:1.5">
+                                            <DoubleAnimation.EasingFunction><SineEase EasingMode="EaseInOut"/></DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateManager.VisualStateGroups>
+                        <Rectangle Fill="{TemplateBinding Background}" RadiusX="2" RadiusY="2"/>
+                        <Rectangle Width="130" HorizontalAlignment="Left" Fill="{TemplateBinding Foreground}" RadiusX="2" RadiusY="2">
+                            <Rectangle.RenderTransform><TranslateTransform x:Name="GlideMove" X="-130"/></Rectangle.RenderTransform>
+                        </Rectangle>
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

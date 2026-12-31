@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Sparta Vault per-user setup and uninstaller (deploy/README.md). Built by deploy/Build-SpartaSetup.ps1 with the
+    repository's pinned .NET SDK and no package references: a self-contained single file, so the destination computer
+    needs no .NET installation. Built once without a payload (the uninstaller) and once with the verified release
+    package embedded (the setup).
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <!-- Keeps the build free of package references (the analyzer would add Microsoft.NET.ILLink.Tasks). -->
+    <EnableSingleFileAnalyzer>false</EnableSingleFileAnalyzer>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- asInvoker: never elevates (also stops Windows' installer detection from asking for administrator rights). -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\src\SpartaVault\SpartaVault.ico</ApplicationIcon>
+    <Product>Sparta Vault</Product>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+  <!-- 1.2.0: a release carries no debug files and no build folder. They name the folders and the user of the computer it was built on. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+  <!-- tests/Test-Setup120.ps1 only: works inside one test folder. Build-SpartaSetup.ps1 refuses a release that contains it. -->
+  <PropertyGroup Condition="'$(SetupTest)' == 'true'">
+    <DefineConstants>$(DefineConstants);SETUP_TEST</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\src\SpartaVault\DocumentText.cs" Link="DocumentText.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(SetupPayload)' != ''">
+    <EmbeddedResource Include="$(SetupPayload)" LogicalName="payload.zip" />
+  </ItemGroup>
+</Project>

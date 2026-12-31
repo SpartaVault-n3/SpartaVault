@@ -1,0 +1,24 @@
+/out/
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.pdb
+*.exe
+*.dll
+*.kdbx
+*.keyx
+*.key
+*.pem
+*.log
+*.jsonl
+*.spartavault-recovery/
+.env
+.env.*
+sync-state/
+!/src/Sparta.Kdbx/
+*.sparta060-recovery/
+
+# 1.1 D1: real-device TPM attestation data stays local (Lead-Eng decision, December 18, 2026).
+src/Sparta.Verification/Fixtures/

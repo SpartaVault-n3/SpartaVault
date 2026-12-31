@@ -1,0 +1,658 @@
+<Window
+    x:Class="SpartaVault.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:core="using:Sparta.Core"
+    xmlns:local="using:SpartaVault"
+    Title="Sparta Vault">
+    <Grid x:Name="Shell" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}"
+          SizeChanged="LayoutChanged">
+        <Grid.KeyboardAccelerators>
+            <KeyboardAccelerator Key="F" Modifiers="Control" Invoked="FocusSearch"/>
+            <KeyboardAccelerator Key="O" Modifiers="Control" Invoked="OpenShortcut"/>
+            <KeyboardAccelerator Key="N" Modifiers="Control" Invoked="NewEntryShortcut"/>
+        </Grid.KeyboardAccelerators>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid x:Name="TitleStrip" Height="40" VerticalAlignment="Top" Padding="16,0,150,0" Background="{ThemeResource LayerFillColorDefaultBrush}" ColumnSpacing="10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <!-- Optional decorative backdrop (Settings > Appearance), drawn in code behind the title text. -->
+            <Grid x:Name="TitleArt" Grid.ColumnSpan="2" Margin="-16,0,-150,0" IsHitTestVisible="False"/>
+            <StackPanel Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+                <FontIcon Glyph="&#xEA18;" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" FontSize="16"/>
+                <TextBlock Text="Sparta Vault" FontWeight="SemiBold"/>
+            </StackPanel>
+            <TextBlock x:Name="VaultIdentity" Grid.Column="1" Text="{Binding VaultName}" TextTrimming="CharacterEllipsis"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" VerticalAlignment="Center"/>
+        </Grid>
+
+        <!-- 1.1.9: shown while Windows refuses session notifications (MainWindow.SessionLock.cs). In the title's row, so that no
+             screen covers it. It cannot be closed; it goes away when the protection works. -->
+        <InfoBar x:Name="SessionLockWarning" Margin="14,46,14,4" Visibility="Collapsed" IsOpen="False" IsClosable="False" Severity="Warning"
+                 Title="The vault will not lock with Windows"
+                 Message="Windows did not register Sparta for lock notifications. Lock the vault yourself before you leave the computer. The inactivity lock still works. Sparta keeps trying."
+                 AutomationProperties.LiveSetting="Assertive">
+            <InfoBar.ActionButton>
+                <Button Content="Try again" Click="RetrySessionLock"/>
+            </InfoBar.ActionButton>
+        </InfoBar>
+
+        <!-- 1.1.9: the vault background, drawn in code for the choice and the theme (MainWindow.HomeScene.cs). 1.2.0: one drawing serves
+             the locked screen and the unlocked workspace, where the veil above it keeps everything readable. -->
+        <Canvas x:Name="HomeScene" Grid.Row="2" Grid.RowSpan="4" Visibility="Collapsed" IsHitTestVisible="False"
+                AutomationProperties.AccessibilityView="Raw" SizeChanged="ArrangeHomeScene"/>
+        <Border x:Name="SceneVeil" Grid.Row="1" Grid.RowSpan="5" Visibility="Collapsed" IsHitTestVisible="False"
+                AutomationProperties.AccessibilityView="Raw"/>
+        <Grid x:Name="CommandStrip" Grid.Row="1" Background="{ThemeResource LayerFillColorDefaultBrush}">
+            <!-- One command bar holds every application command; the former Menu button is gone. -->
+            <CommandBar x:Name="VaultToolbar" Padding="12,0" DefaultLabelPosition="Right" HorizontalAlignment="Stretch"
+                        Background="Transparent" AutomationProperties.Name="Vault commands">
+                <CommandBar.PrimaryCommands>
+                <AppBarButton x:Name="OpenVaultCommand" Label="Open Vault" Icon="OpenFile" Click="Open"
+                              IsEnabled="{Binding IsIdle}" AutomationProperties.Name="Open Vault" ToolTipService.ToolTip="Open Vault"/>
+                <AppBarButton x:Name="NewVaultCommand" Label="New Vault" Icon="Add" Click="Create"
+                              IsEnabled="{Binding IsIdle}" AutomationProperties.Name="New Vault" ToolTipService.ToolTip="New Vault"/>
+                <AppBarButton x:Name="SyncVaultCommand" Label="Synchronize" Icon="Sync" Click="Synchronize"
+                              IsEnabled="{Binding CanSynchronize}" AutomationProperties.Name="Synchronize" ToolTipService.ToolTip="Synchronize"/>
+                <AppBarButton x:Name="LockVaultCommand" Label="Lock" Click="Lock"
+                              IsEnabled="{Binding IsUnlocked}" AutomationProperties.Name="Lock" ToolTipService.ToolTip="Lock">
+                    <AppBarButton.Icon><FontIcon Glyph="&#xE72E;"/></AppBarButton.Icon>
+                </AppBarButton>
+                <!-- 1.1.3: Recovery Center moved into Settings (under Password Settings). -->
+                <AppBarButton x:Name="SettingsCommand" Label="Settings" Icon="Setting" Click="Settings"
+                              IsEnabled="{Binding IsIdle}" AutomationProperties.Name="Settings" ToolTipService.ToolTip="Settings"/>
+                <!-- The application menu (1.1.8): Quick Generator, Import, Export and Help. The button shows only its icon. -->
+                <AppBarButton x:Name="HelpCommand" LabelPosition="Collapsed" IsEnabled="{Binding IsIdle}"
+                              AutomationProperties.Name="Application menu" ToolTipService.ToolTip="Quick Generator, Import, Export and Help">
+                    <AppBarButton.Icon><FontIcon Glyph="&#xE700;"/></AppBarButton.Icon>
+                    <AppBarButton.Flyout>
+                        <MenuFlyout Placement="BottomEdgeAlignedRight">
+                            <MenuFlyoutItem x:Name="QuickGeneratorCommand" Text="Quick Generator" Click="Generate"
+                                            AutomationProperties.Name="Quick Generator">
+                                <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE8D7;"/></MenuFlyoutItem.Icon>
+                            </MenuFlyoutItem>
+                            <MenuFlyoutSeparator/>
+                            <MenuFlyoutSubItem x:Name="ImportCommand" Text="Import" AutomationProperties.Name="Import">
+                                <MenuFlyoutSubItem.Icon><FontIcon Glyph="&#xE8B5;"/></MenuFlyoutSubItem.Icon>
+                                <MenuFlyoutItem x:Name="ImportOnePasswordCommand" Text="1Password (.1pux)…" Click="ImportFromMenu"
+                                                AutomationProperties.Name="Import 1Password export">
+                                    <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE8B5;"/></MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem x:Name="ImportCsvCommand" Text="CSV (.csv)…" Click="ImportCsvFromMenu"
+                                                AutomationProperties.Name="Import CSV file">
+                                    <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE9F9;"/></MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                            </MenuFlyoutSubItem>
+                            <MenuFlyoutSubItem x:Name="ExportCommand" Text="Export" AutomationProperties.Name="Export">
+                                <MenuFlyoutSubItem.Icon><FontIcon Glyph="&#xEDE1;"/></MenuFlyoutSubItem.Icon>
+                                <MenuFlyoutItem x:Name="ExportKdbxCommand" Text="Encrypted KDBX…" Click="ExportKdbxFromMenu"
+                                                AutomationProperties.Name="Export encrypted KDBX">
+                                    <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE72E;"/></MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutSeparator/>
+                                <MenuFlyoutItem x:Name="ExportAppleCsvCommand" Text="Apple-compatible CSV…" Click="ExportAppleCsvFromMenu"
+                                                AutomationProperties.Name="Export Apple-compatible CSV">
+                                    <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE9F9;"/></MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem x:Name="ExportExtendedCsvCommand" Text="Extended CSV…" Click="ExportExtendedCsvFromMenu"
+                                                AutomationProperties.Name="Export Extended CSV">
+                                    <MenuFlyoutItem.Icon><FontIcon Glyph="&#xE9F9;"/></MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                            </MenuFlyoutSubItem>
+                            <MenuFlyoutSeparator/>
+                            <!-- 1.2.0: filled in code from HelpLinks.cs, the one place with every address. About is its last entry. -->
+                            <MenuFlyoutSubItem x:Name="HelpMenu" Text="Help" AutomationProperties.Name="Help">
+                                <MenuFlyoutSubItem.Icon><FontIcon Glyph="&#xE897;"/></MenuFlyoutSubItem.Icon>
+                            </MenuFlyoutSubItem>
+                        </MenuFlyout>
+                    </AppBarButton.Flyout>
+                </AppBarButton>
+                </CommandBar.PrimaryCommands>
+            </CommandBar>
+        </Grid>
+
+        <Grid x:Name="SearchStrip" Grid.Row="3" Padding="14,8,14,10" ColumnSpacing="8" Background="{ThemeResource LayerFillColorDefaultBrush}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                <Button x:Name="SidebarToggle" Click="ToggleGroups" AutomationProperties.Name="Collapse sidebar"
+                        ToolTipService.ToolTip="Collapse sidebar">
+                    <FontIcon x:Name="SidebarToggleIcon" Glyph="&#xE89F;" FontSize="16"/>
+                </Button>
+
+            </StackPanel>
+            <AutoSuggestBox x:Name="SearchBox" Grid.Column="1" PlaceholderText="Search your vault, or type # to filter by tag"
+                            QueryIcon="Find" TextChanged="SearchChanged" IsEnabled="{Binding CanNavigate}" UpdateTextOnSelect="False"
+                            QuerySubmitted="SearchSubmitted" GotFocus="SearchFocused"
+                            AutomationProperties.Name="Search your vault" ToolTipService.ToolTip="Search your vault (Ctrl+F)"
+                            VerticalAlignment="Center"/>
+            <!-- 1.1.6: how search works, including tag filters. -->
+            <Button x:Name="SearchHelpButton" Grid.Column="2" Style="{StaticResource SpartaIconButton}" Content="&#xE897;"
+                    AutomationProperties.Name="Search help" ToolTipService.ToolTip="Search help" VerticalAlignment="Center">
+                <Button.Flyout>
+                    <Flyout Placement="BottomEdgeAlignedRight">
+                        <StackPanel Spacing="8" MaxWidth="360">
+                            <TextBlock Text="Searching your vault" FontWeight="SemiBold"/>
+                            <TextBlock TextWrapping="Wrap" Text="Type any part of a title, username, website or tag. Archived entries are listed under Security, Archive; deleted ones under Security, Recycle bin."/>
+                            <TextBlock TextWrapping="Wrap" Text="Filter by tag: type # and pick a tag from the list (or type #work or tag:work). The filter appears as a chip above the entries; select × on the chip to remove it. Several chips show the entries that carry all of them."/>
+                            <TextBlock TextWrapping="Wrap" Text="A tag with spaces is written in quotes: #&quot;two words&quot;. Selecting a tag in an entry's details also filters by it."/>
+                            <TextBlock TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Text="Ctrl+F moves to the search box."/>
+                        </StackPanel>
+                    </Flyout>
+                </Button.Flyout>
+            </Button>
+            <Button x:Name="NewEntryCommand" Grid.Column="3" Click="AddEntry" IsEnabled="{Binding CanSaveVault}"
+                    Style="{StaticResource AccentButtonStyle}" AutomationProperties.Name="New Entry"
+                    ToolTipService.ToolTip="New Entry (Ctrl+N)">
+                <StackPanel Orientation="Horizontal" Spacing="7">
+                    <SymbolIcon Symbol="Add"/>
+                    <TextBlock Text="New Entry"/>
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <!-- 1.1.2 P2: with a vault open, the notice area keeps one notice line of height (NoticeBand) whether or not a notice
+             shows, and the notice is drawn over the top of that band (NoticeLayer spans the workspace row), so opening and
+             closing notices never moves the search bar, the entry list or the entry view. A longer warning or error
+             extends over the workspace on an opaque background, fully readable and closable, instead of pushing it down.
+             While locked the notice stays in the page flow as before. Sizes are set in SetWorkspaceVisible. -->
+        <Border x:Name="NoticeBand" Grid.Row="4" Height="0" IsHitTestVisible="False"/>
+        <Grid x:Name="NoticeLayer" Grid.Row="4" VerticalAlignment="Top" Canvas.ZIndex="5">
+            <Border x:Name="NoticeBackdrop" Background="{ThemeResource ApplicationPageBackgroundThemeBrush}" Margin="14,6,14,2" CornerRadius="4">
+                <InfoBar x:Name="WorkspaceNotice" Title="{Binding StatusTitle}" Message="{Binding StatusMessage}"
+                         IsOpen="{Binding HasStatus, Mode=OneWay}" Severity="{Binding Severity}" IsClosable="True"
+                         Closed="NoticeClosed">
+                    <InfoBar.ActionButton>
+                        <Button Click="ContextualRecovery" Visibility="{Binding RecoveryActionVisibility}" AutomationProperties.Name="Review Recovery Options"><StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE777;" FontSize="16"/><TextBlock Text="Review Recovery Options"/></StackPanel></Button>
+                    </InfoBar.ActionButton>
+                </InfoBar>
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="5" x:Name="Workspace" ColumnSpacing="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition x:Name="GroupWidth" Width="208"/>
+                <ColumnDefinition x:Name="ListWidth" Width="3*" MinWidth="180"/>
+                <ColumnDefinition x:Name="DetailWidth" Width="5*" MinWidth="230"/>
+            </Grid.ColumnDefinitions>
+
+            <Border x:Name="GroupsPane" Background="{ThemeResource LayerFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="0,0,1,0">
+                <Grid Padding="12,13,10,12" RowSpacing="9">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="Collections" FontSize="12" FontWeight="SemiBold" Margin="6,0,0,6"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <ListView x:Name="CollectionList" SelectionMode="Single" SelectionChanged="SelectCollection" IsEnabled="{Binding CanNavigate}"
+                                  AutomationProperties.Name="Vault collections">
+                            <ListViewItem Content="All entries" Tag="all" IsSelected="True"/>
+                            <ListViewItem Content="Favorites" Tag="favorites"/>
+                            <ListViewItem Content="Recently viewed" Tag="recent"/>
+                        </ListView>
+                        <!-- Password health: its own section, with a live summary of what needs review. -->
+                        <TextBlock Text="Security" FontSize="12" FontWeight="SemiBold" Margin="6,12,0,6"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <Button x:Name="HealthButton" Click="Health" IsEnabled="{Binding CanUseVault}" HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch" Padding="10,7" AutomationProperties.Name="Password health"
+                                ToolTipService.ToolTip="Check this vault for weak, reused or expired passwords">
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <FontIcon x:Name="HealthIcon" Glyph="&#xEA18;" FontSize="18" VerticalAlignment="Center" Style="{StaticResource SpartaHealthNeutral}"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Password health" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock x:Name="HealthSummary" FontSize="12" TextTrimming="CharacterEllipsis"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Button>
+                        <!-- 1.1.8: archived entries (in the standard KDBX group named Archive), listed in the entry list. -->
+                        <Button x:Name="ArchiveButton" Click="ShowArchive" IsEnabled="{Binding CanUseVault}" HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch" Padding="10,7" AutomationProperties.Name="Archive"
+                                ToolTipService.ToolTip="Show archived entries. They are read-only until you unarchive them">
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <FontIcon Glyph="&#xE7B8;" FontSize="18" VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Archive" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock x:Name="ArchiveSummary" FontSize="12" TextTrimming="CharacterEllipsis"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Button>
+                        <!-- 1.1.6: the vault's recycle bin (the standard KDBX recycle bin group) as its own view. -->
+                        <Button x:Name="RecycleBinButton" Click="RecycleBin" IsEnabled="{Binding CanUseVault}" HorizontalAlignment="Stretch"
+                                HorizontalContentAlignment="Stretch" Padding="10,7" AutomationProperties.Name="Recycle bin"
+                                ToolTipService.ToolTip="Restore deleted entries or delete them permanently">
+                            <Grid ColumnSpacing="10">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                <FontIcon Glyph="&#xE74D;" FontSize="18" VerticalAlignment="Center"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock Text="Recycle bin" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock x:Name="RecycleBinSummary" FontSize="12" TextTrimming="CharacterEllipsis"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                </StackPanel>
+                            </Grid>
+                        </Button>
+                    </StackPanel>
+                    <Grid Grid.Row="1" ColumnSpacing="4" Margin="6,4,0,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <TextBlock Text="Groups" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <Button Grid.Column="1" Click="AddGroup" IsEnabled="{Binding CanSaveVault}" Padding="7,5" AutomationProperties.Name="New group">
+                            <FontIcon Glyph="&#xE710;" FontSize="12"/>
+                        </Button>
+                        <Button x:Name="GroupActionsButton" Grid.Column="2" Click="GroupActions" IsEnabled="{Binding HasSelectedGroup}" Padding="7,5"
+                                AutomationProperties.Name="Selected group actions" ToolTipService.ToolTip="Group actions (or right-click a group)">
+                            <FontIcon Glyph="&#xE712;" FontSize="13"/>
+                        </Button>
+                    </Grid>
+                    <TreeView x:Name="GroupsList" Grid.Row="2" SelectionMode="Single" ItemInvoked="TreeGroupInvoked" ContextRequested="GroupContextRequested" IsEnabled="{Binding CanNavigate}" AutomationProperties.Name="Nested vault groups"/>
+
+                </Grid>
+            </Border>
+
+            <local:SidebarSplitter x:Name="SidebarGrip" Grid.Column="0" Canvas.ZIndex="1" Width="8"
+                                   HorizontalAlignment="Right" HorizontalContentAlignment="Stretch"
+                                   VerticalContentAlignment="Stretch" IsTabStop="False">
+                <Thumb IsTabStop="True" DragDelta="SidebarDragDelta" KeyDown="SidebarKeyDown"
+                       AutomationProperties.Name="Resize sidebar"
+                       AutomationProperties.HelpText="Use the left and right arrow keys to change the width."
+                       ToolTipService.ToolTip="Resize sidebar">
+                    <Thumb.Template>
+                        <ControlTemplate TargetType="Thumb">
+                            <Border Background="Transparent">
+                                <Border Width="1" HorizontalAlignment="Right"
+                                        Background="{ThemeResource CardStrokeColorDefaultBrush}"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Thumb.Template>
+                </Thumb>
+            </local:SidebarSplitter>
+
+            <Border x:Name="EntriesPane" Grid.Column="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="0,0,1,0">
+                <Grid Padding="14,10,12,10" RowSpacing="9">
+                    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <Grid ColumnSpacing="6">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="{Binding CollectionTitle}" FontSize="19" FontWeight="SemiBold" TextWrapping="WrapWholeWords"
+                                       AutomationProperties.HeadingLevel="Level2"/>
+                            <TextBlock Text="{Binding EntryCount}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            <!-- 1.1.6: active tag filters, each removable. -->
+                            <ItemsControl x:Name="TagFilterBar" ItemsSource="{Binding TagFilters}" Visibility="{Binding TagFilterVisibility}"
+                                          Margin="0,4,0,0" AutomationProperties.Name="Tag filters">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><local:WrapPanel Spacing="6"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <Border Style="{StaticResource SpartaTagChip}">
+                                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                                <FontIcon Glyph="&#xE8EC;" FontSize="11" VerticalAlignment="Center"/>
+                                                <TextBlock Text="{x:Bind}" FontSize="12" VerticalAlignment="Center"/>
+                                                <Button Click="RemoveTagFilter" Tag="{x:Bind}" Padding="4" MinWidth="0" MinHeight="0" Background="Transparent"
+                                                        BorderThickness="0" VerticalAlignment="Center" AutomationProperties.Name="Remove tag filter"
+                                                        ToolTipService.ToolTip="Remove this filter">
+                                                    <FontIcon Glyph="&#xE711;" FontSize="9"/>
+                                                </Button>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                        <DropDownButton Grid.Column="1" Content="Sort" IsEnabled="{Binding CanUseVault}" AutomationProperties.Name="Sort entries">
+                            <DropDownButton.Flyout>
+                                <MenuFlyout Opening="BuildSortMenu"/>
+                            </DropDownButton.Flyout>
+                        </DropDownButton>
+                    </Grid>
+                    <ListView x:Name="EntriesList" Grid.Row="1" ItemsSource="{Binding Entries}" SelectionChanged="EntryChanged" ContextRequested="EntryContextRequested" ContainerContentChanging="EntryContainerChanging"
+                              IsEnabled="{Binding CanNavigate}"
+                              AutomationProperties.Name="Vault entries">
+                        <ListView.ItemTemplate>
+                            <DataTemplate x:DataType="core:VaultEntry">
+                                <Grid ColumnSpacing="10" MinHeight="51">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <Grid Width="40" Height="40" VerticalAlignment="Center">
+                                        <Border Width="36" Height="36" CornerRadius="8" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                                Background="{ThemeResource AccentFillColorDefaultBrush}" Loaded="SetListIcon">
+                                            <TextBlock Text="{x:Bind Initial}" FontSize="11" FontWeight="SemiBold" Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                        <Border Style="{StaticResource SpartaArchiveBadge}" Visibility="{x:Bind local:MainWindow.ArchiveBadge(Archived)}"
+                                                ToolTipService.ToolTip="Archived" AutomationProperties.Name="Archived">
+                                            <FontIcon Glyph="&#xE7B8;" FontSize="10"/>
+                                        </Border>
+                                    </Grid>
+                                    <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                                        <TextBlock Text="{x:Bind Title}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{x:Bind Secondary}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+
+                    </ListView>
+                    <ProgressBar Grid.Row="2" IsIndeterminate="True" Visibility="{Binding BusyVisibility}" Height="3"/>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Column="2" Visibility="{Binding EntryViewVisibility}">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <!-- 1.1.8: the way back to the import duplicate review an entry was opened from. -->
+            <Border x:Name="DuplicateReviewBar" Padding="16,8" BorderThickness="0,0,0,1" Visibility="{Binding DuplicateReviewVisibility}"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                    <Button x:Name="BackToDuplicateReview" Click="ReturnToDuplicateReview" IsEnabled="{Binding CanNavigate}"
+                            AutomationProperties.Name="Back to duplicate review" ToolTipService.ToolTip="Back to duplicate review">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE72B;" FontSize="14"/>
+                            <TextBlock Text="Back to duplicate review"/>
+                        </StackPanel>
+                    </Button>
+                    <TextBlock Grid.Column="1" Text="{Binding DuplicateReviewText}" VerticalAlignment="Center" TextWrapping="Wrap"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                </Grid>
+            </Border>
+            <ScrollViewer Grid.Row="1" Padding="22,16,22,18">
+                <StackPanel Spacing="15">
+                    <!-- Unlocked with no entry selected: the shield artwork instead of an empty heading. -->
+                    <StackPanel x:Name="EmptyDetail" Spacing="10" HorizontalAlignment="Center" Margin="0,48,0,0" MaxWidth="420"
+                                Visibility="{Binding EmptyDetailVisibility}">
+                        <Grid x:Name="EmptyDetailArt" Width="220" Height="184" HorizontalAlignment="Center"
+                              AutomationProperties.AccessibilityView="Raw" IsHitTestVisible="False"/>
+                        <TextBlock Text="Select an entry" FontSize="23" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                        <TextBlock Text="{Binding EmptyDetailText}" TextWrapping="Wrap" TextAlignment="Center" HorizontalAlignment="Center"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                    </StackPanel>
+                    <Grid ColumnSpacing="10" SizeChanged="DetailHeaderSizeChanged" Visibility="{Binding DetailVisibility}">
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                        <Grid Width="48" Height="48" VerticalAlignment="Top">
+                            <Border x:Name="DetailIcon" Width="44" Height="44" CornerRadius="10" HorizontalAlignment="Left" VerticalAlignment="Top"
+                                    Background="{ThemeResource AccentFillColorDefaultBrush}">
+                                <TextBlock Text="{Binding DetailInitial}" FontSize="13" FontWeight="SemiBold" HorizontalAlignment="Center"
+                                           VerticalAlignment="Center" Foreground="{ThemeResource TextOnAccentFillColorPrimaryBrush}"/>
+                            </Border>
+                            <Border Style="{StaticResource SpartaArchiveBadge}" Visibility="{Binding DetailArchivedVisibility}"
+                                    ToolTipService.ToolTip="Archived entry" AutomationProperties.Name="Archived entry">
+                                <FontIcon Glyph="&#xE7B8;" FontSize="10"/>
+                            </Border>
+                        </Grid>
+                        <StackPanel Grid.Column="1" Spacing="3">
+                            <TextBlock Text="{Binding DetailHeading}" FontSize="23" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding DetailLocation}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <StackPanel x:Name="DetailActions" Grid.Column="2" Orientation="Horizontal" Spacing="5"
+                                    HorizontalAlignment="Right" Visibility="{Binding DetailVisibility}">
+                            <Button Style="{StaticResource SpartaIconButton}" Content="&#xE70F;" Click="Edit" IsEnabled="{Binding CanEditEntry}"
+                                    AutomationProperties.Name="Edit entry" ToolTipService.ToolTip="Edit entry"/>
+                            <DropDownButton Style="{StaticResource SpartaIconDropDown}" Content="&#xE712;" AutomationProperties.Name="More entry actions"
+                                            ToolTipService.ToolTip="More actions">
+                                <DropDownButton.Flyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem Text="Toggle favorite" Click="FavoriteEntry" IsEnabled="{Binding CanEditEntry}"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xE734;"/></MenuFlyoutItem.Icon></MenuFlyoutItem>
+                                        <MenuFlyoutItem Text="Duplicate" Click="DuplicateEntry" IsEnabled="{Binding CanEditEntry}"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xF413;"/></MenuFlyoutItem.Icon></MenuFlyoutItem>
+                                        <MenuFlyoutItem Text="Remove website icon" Click="RemoveEntryIcon" IsEnabled="{Binding CanEditEntry}"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xE894;"/></MenuFlyoutItem.Icon></MenuFlyoutItem>
+                                        <MenuFlyoutItem Text="Archive" Click="ArchiveEntry" IsEnabled="{Binding CanArchiveEntry}"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xE7B8;"/></MenuFlyoutItem.Icon></MenuFlyoutItem>
+                                        <MenuFlyoutItem Text="Unarchive" Click="UnarchiveEntry" IsEnabled="{Binding CanUnarchiveEntry}"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xE7A7;"/></MenuFlyoutItem.Icon></MenuFlyoutItem>
+                                        <MenuFlyoutItem Text="Restore from recycle bin" Click="RestoreEntry" IsEnabled="{Binding CanRestoreEntry}"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xE777;"/></MenuFlyoutItem.Icon></MenuFlyoutItem>
+                                        <MenuFlyoutSeparator/>
+                                        <MenuFlyoutItem Text="Remove entry" Click="Remove" IsEnabled="{Binding CanRemoveEntry}"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xE74D;"/></MenuFlyoutItem.Icon></MenuFlyoutItem>
+                                    </MenuFlyout>
+                                </DropDownButton.Flyout>
+                            </DropDownButton>
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel Spacing="8" Visibility="{Binding DetailVisibility}">
+                        <Border Padding="13,8" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Visibility="{Binding UserVisibility}">
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="Username" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                    <TextBlock Text="{Binding UserName}" TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+                                </StackPanel>
+                                <Button Grid.Column="1" Style="{StaticResource SpartaIconButton}" Content="&#xE8C8;" Click="CopyUsername"
+                                        AutomationProperties.Name="Copy username" ToolTipService.ToolTip="Copy username"/>
+                            </Grid>
+                        </Border>
+                        <Border Padding="13,8" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}">
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="Password" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                    <TextBlock x:Name="PasswordMask" Text="{Binding PasswordLabel}" AutomationProperties.Name="Password state"/>
+                                    <TextBlock x:Name="PasswordValue" Visibility="Collapsed" TextWrapping="Wrap"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5" Visibility="{Binding PasswordVisibility}">
+                                    <Button Style="{StaticResource SpartaIconButton}" Content="&#xE8C8;" Click="Copy"
+                                            AutomationProperties.Name="Copy password" ToolTipService.ToolTip="Copy password"/>
+                                    <DropDownButton Style="{StaticResource SpartaIconDropDown}" Content="&#xE712;" AutomationProperties.Name="Password actions"
+                                                    ToolTipService.ToolTip="Reveal or large type">
+                                        <DropDownButton.Flyout>
+                                            <MenuFlyout>
+                                                <MenuFlyoutItem x:Name="RevealPasswordAction" Text="Reveal password" Click="Reveal"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xE7B3;"/></MenuFlyoutItem.Icon></MenuFlyoutItem>
+                                                <MenuFlyoutItem x:Name="HidePasswordAction" Text="Hide password" Click="HidePassword" Visibility="Collapsed"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xED1A;"/></MenuFlyoutItem.Icon></MenuFlyoutItem>
+                                                <MenuFlyoutItem Text="View in large type" Click="LargeType"><MenuFlyoutItem.Icon><FontIcon Glyph="&#xE740;"/></MenuFlyoutItem.Icon></MenuFlyoutItem>
+                                            </MenuFlyout>
+                                        </DropDownButton.Flyout>
+                                    </DropDownButton>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <!-- One-time passwords (1.1 A2): rows built by MainWindow.OneTimePasswords.cs. -->
+                        <StackPanel x:Name="OneTimePasswordRows" Spacing="8" Visibility="Collapsed"/>
+                        <Border Padding="13,8" CornerRadius="8" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Visibility="{Binding WebVisibility}">
+                            <Grid ColumnSpacing="8">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <StackPanel Spacing="3">
+                                    <TextBlock Text="Website" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                    <TextBlock Text="{Binding Website}" TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="5">
+                                    <Button Style="{StaticResource SpartaIconButton}" Content="&#xE8A7;" Click="OpenWebsite"
+                                            AutomationProperties.Name="Open website" ToolTipService.ToolTip="Open website"/>
+                                    <Button Style="{StaticResource SpartaIconButton}" Content="&#xE8C8;" Click="CopyWebsite"
+                                            AutomationProperties.Name="Copy website" ToolTipService.ToolTip="Copy website"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                        <StackPanel Spacing="7" Margin="3,6,0,0">
+                            <TextBox x:Name="InlineNotes" Header="Notes" MinHeight="115" MaxHeight="300" IsReadOnly="True"
+                                     AcceptsReturn="True" TextWrapping="Wrap" AutomationProperties.Name="Notes (read-only, use Edit entry to change)"/>
+                        </StackPanel>
+                        <!-- 1.1.6: the entry's tags as chips; selecting one shows every entry with that tag. -->
+                        <StackPanel Spacing="5" Margin="3,4,0,0" Visibility="{Binding TagVisibility}">
+                            <TextBlock Text="Tags" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            <ItemsControl x:Name="DetailTagChips" ItemsSource="{Binding DetailTags}" AutomationProperties.Name="Entry tags">
+                                <ItemsControl.ItemsPanel><ItemsPanelTemplate><local:WrapPanel Spacing="6"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate x:DataType="x:String">
+                                        <Button Style="{StaticResource SpartaTagButton}" Content="{x:Bind}" Tag="{x:Bind}" Click="FilterByTag"
+                                                ToolTipService.ToolTip="Show entries with this tag"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                        <!-- Custom fields and attachments each sit in their own card with a header action. -->
+                        <Border Style="{StaticResource SpartaCard}" Padding="13,10" Margin="0,4,0,0">
+                            <StackPanel Spacing="8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="Custom fields" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </Grid>
+                                <ItemsControl ItemsSource="{Binding Fields}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid ColumnSpacing="8" Margin="0,4">
+                                                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                                <StackPanel Spacing="3">
+                                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                                        <TextBlock Text="{Binding Name}" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                                        <TextBlock Text="{Binding TypeLabel}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                                    </StackPanel>
+                                                    <TextBox x:Name="InlineFieldValue" Text="{Binding Text, TargetNullValue=••••••••}" TextWrapping="Wrap"
+                                                             IsReadOnly="True" AutomationProperties.Name="{Binding Name}"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2" VerticalAlignment="Bottom">
+                                                    <Button Style="{StaticResource SpartaIconButton}" Content="&#xE8C8;" Click="CopyCustomValue"
+                                                            AutomationProperties.Name="Copy field value" ToolTipService.ToolTip="Copy field value"/>
+                                                    <Button Style="{StaticResource SpartaIconButton}" Content="&#xE7B3;" Click="RevealCustomValue" Visibility="{Binding Protected}"
+                                                            AutomationProperties.Name="Reveal protected field" ToolTipService.ToolTip="Reveal protected field"/>
+                                                </StackPanel>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                                <StackPanel Orientation="Horizontal" Spacing="6" Visibility="{Binding TotpVisibility}">
+                                    <Button Click="EditTotp" IsEnabled="{Binding CanEditEntry}" AutomationProperties.Name="Edit TOTP field"><StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE70F;" FontSize="16"/><TextBlock Text="Edit TOTP field"/></StackPanel></Button>
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource SpartaCard}" Padding="13,10">
+                            <StackPanel Spacing="6">
+                                <Grid>
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="Attachments" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="2">
+                                        <Button x:Name="ViewSelectedAttachment" Style="{StaticResource SpartaIconButton}" Content="&#xE890;" Click="ViewAttachment" IsEnabled="False"
+                                                AutomationProperties.Name="View attachment" ToolTipService.ToolTip="View selected attachment"/>
+                                        <Button x:Name="SaveSelectedAttachment" Style="{StaticResource SpartaIconButton}" Content="&#xE74E;" Click="SaveAttachment" IsEnabled="False"
+                                                AutomationProperties.Name="Save attachment as" ToolTipService.ToolTip="Save selected attachment as…"/>
+                                        <Button x:Name="RenameSelectedAttachment" Style="{StaticResource SpartaIconButton}" Content="&#xE8AC;" Click="RenameAttachment" IsEnabled="False"
+                                                AutomationProperties.Name="Rename attachment" ToolTipService.ToolTip="Rename selected attachment"/>
+                                        <Button x:Name="ReplaceSelectedAttachment" Style="{StaticResource SpartaIconButton}" Content="&#xE8AB;" Click="ReplaceAttachment" IsEnabled="False"
+                                                AutomationProperties.Name="Replace attachment" ToolTipService.ToolTip="Replace selected attachment"/>
+                                        <Button x:Name="RemoveSelectedAttachment" Style="{StaticResource SpartaIconButton}" Content="&#xE74D;" Click="RemoveAttachment" IsEnabled="False"
+                                                AutomationProperties.Name="Remove attachment" ToolTipService.ToolTip="Remove selected attachment"/>
+                                        <AppBarSeparator/>
+                                        <Button Style="{StaticResource SpartaIconButton}" Content="&#xE723;" Click="AddAttachment" IsEnabled="{Binding CanEditEntry}"
+                                                AutomationProperties.Name="Add attachment" ToolTipService.ToolTip="Add attachment"/>
+                                    </StackPanel>
+                                </Grid>
+                                <ListView x:Name="AttachmentsList" ItemsSource="{Binding Attachments}" SelectionChanged="AttachmentSelectionChanged" MaxHeight="210" AutomationProperties.Name="Entry attachments">
+                                    <ListView.ItemTemplate>
+                                        <DataTemplate x:DataType="core:AttachmentInfo">
+                                            <StackPanel Padding="0,4" Spacing="2">
+                                                <TextBlock Text="{x:Bind Name}" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="{x:Bind Detail}" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </ListView.ItemTemplate>
+                                </ListView>
+                            </StackPanel>
+                        </Border>
+                        <Button Content="{Binding HistoryLabel}" Click="History" HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" Margin="0,7,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+            </Grid>
+            <Border x:Name="EditorSurface" Grid.Column="2" Visibility="{Binding EditorVisibility}"/>
+            <ContentControl Grid.Column="2" x:Name="EntryEditorHost" Padding="22,16,22,18"
+                            Visibility="{Binding EditorVisibility}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+        </Grid>
+
+        <ScrollViewer x:Name="LockedHome" Grid.Row="2" Grid.RowSpan="4" Visibility="Collapsed"
+                      HorizontalContentAlignment="Stretch" HorizontalScrollMode="Disabled">
+            <Grid MaxWidth="940" Padding="32" ColumnSpacing="36" HorizontalAlignment="Stretch" SizeChanged="ResizeHome">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <Border Style="{StaticResource SpartaPopupCard}" CornerRadius="12" Padding="24" VerticalAlignment="Center">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="Vault locked" Style="{StaticResource SpartaScreenTitle}" AutomationProperties.HeadingLevel="Level1"/>
+                        <TextBlock Text="Choose a vault to open. Right-click it, or select &#x22EF;, for its options."
+                                   Style="{StaticResource SpartaSupportingText}"/>
+                        <!-- The same vault list as Open Vault over an open vault (MainWindow.Home.cs, BuildVaultChooser). -->
+                        <ContentControl x:Name="HomeContent" Margin="0,16,0,0" IsTabStop="False" HorizontalContentAlignment="Stretch"/>
+                    </StackPanel>
+                </Border>
+                <Grid x:Name="HomeIllustration" Grid.Column="1" Width="264" Height="220" VerticalAlignment="Center"
+                      AutomationProperties.AccessibilityView="Raw" IsHitTestVisible="False"/>
+            </Grid>
+        </ScrollViewer>
+
+        <Border x:Name="WorkspaceFooter" Grid.Row="2" Background="{ThemeResource LayerFillColorDefaultBrush}"
+                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="0,0,0,1" Padding="12,5"
+                AutomationProperties.Name="Synchronization status" AutomationProperties.LiveSetting="Polite">
+            <Grid ColumnSpacing="10">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <Border Grid.ColumnSpan="2" CornerRadius="4" Background="{ThemeResource SystemFillColorSuccessBackgroundBrush}"
+                        Visibility="{Binding SyncVerifiedTone}" IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw"/>
+                <Border Grid.ColumnSpan="2" CornerRadius="4" Background="{ThemeResource SystemFillColorCautionBackgroundBrush}"
+                        Visibility="{Binding SyncAttentionTone}" IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw"/>
+                <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center" Padding="7,3">
+                    <FontIcon Glyph="{Binding SyncStatusIcon}" FontSize="12" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                    <TextBlock Text="{Binding SyncStatus}" FontSize="13" TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6">
+                    <!-- 1.1.8: the Open Vault session options in effect (read-only, local copy only). -->
+                    <Border x:Name="SessionModeBadge" Visibility="{Binding SessionModeVisibility}" CornerRadius="4" Padding="8,3" VerticalAlignment="Center"
+                            Background="{ThemeResource SystemFillColorAttentionBackgroundBrush}" BorderThickness="1"
+                            BorderBrush="{ThemeResource AccentTextFillColorPrimaryBrush}"
+                            ToolTipService.ToolTip="{Binding SessionModeHelp}" AutomationProperties.Name="{Binding SessionModeLabel}"
+                            AutomationProperties.HelpText="{Binding SessionModeHelp}">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon Glyph="&#xE72E;" FontSize="12"/>
+                            <TextBlock Text="{Binding SessionModeLabel}" FontSize="12" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </Border>
+                    <Button x:Name="SignInWebDavButton" Click="SignInWebDav" Visibility="{Binding SignInVisibility}" AutomationProperties.Name="Sign in to WebDAV"><StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE77B;" FontSize="16"/><TextBlock Text="Sign in to WebDAV"/></StackPanel></Button>
+                    <Button Click="ContextualRecovery" IsEnabled="{Binding CanUseVault}" Visibility="{Binding ReviewVisibility}" AutomationProperties.Name="{Binding ReviewActionLabel}"><StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE777;" FontSize="16"/><TextBlock Text="{Binding ReviewActionLabel}"/></StackPanel></Button>
+                    <Button x:Name="ContinueLocalButton" Visibility="Collapsed" AutomationProperties.Name="Continue locally"><StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE7F8;" FontSize="16"/><TextBlock Text="Continue locally"/></StackPanel></Button>
+
+                </StackPanel>
+            </Grid>
+        </Border>
+        <ContentControl x:Name="ScreenHost" Grid.Row="1" Grid.RowSpan="5" Canvas.ZIndex="5"
+                        Visibility="Collapsed" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+        <!-- 1.2.0 WP1: shown while a vault opens (MainWindow.Opening.cs), over any screen. Indeterminate: no invented progress.
+             It continues the locked screen: scene and shield are drawn in code (MainWindow.OpeningScene.cs). -->
+        <Grid x:Name="OpeningPanel" Grid.Row="1" Grid.RowSpan="5" Canvas.ZIndex="6" Visibility="Collapsed"
+              Background="{ThemeResource SolidBackgroundFillColorBaseBrush}" TabFocusNavigation="Cycle" SizeChanged="ArrangeOpeningScene">
+            <Grid.KeyboardAccelerators><KeyboardAccelerator Key="Escape" Invoked="OpeningEscape"/></Grid.KeyboardAccelerators>
+            <Canvas x:Name="OpeningScene" IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw"/>
+            <Border x:Name="OpeningVeil" IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw"/>
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollMode="Disabled" HorizontalContentAlignment="Stretch">
+                <Grid x:Name="OpeningContent" Padding="24,20,24,22">
+                    <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="480">
+                        <Grid HorizontalAlignment="Center" IsHitTestVisible="False" AutomationProperties.AccessibilityView="Raw">
+                            <Canvas x:Name="OpeningHalo" Width="0" Height="0" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Grid x:Name="OpeningShield" Width="240" Height="200"/>
+                        </Grid>
+                        <TextBlock Text="Sparta Vault" FontSize="36" FontWeight="SemiBold" FontFamily="Segoe UI Variable Display, Segoe UI"
+                                   HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        <TextBlock x:Name="OpeningStage" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" TextAlignment="Center" Margin="0,14,0,0"
+                                   AutomationProperties.HeadingLevel="Level1"/>
+                        <TextBlock x:Name="OpeningDetailText" Style="{StaticResource SpartaSupportingText}" FontSize="14" TextAlignment="Center" Margin="0,4,0,0"/>
+                        <ProgressBar x:Name="OpeningProgress" Style="{StaticResource SpartaOpeningProgress}" Margin="0,22,0,0" AutomationProperties.Name="Opening in progress"/>
+                        <Button x:Name="OpeningCancel" Click="CancelOpeningClicked" HorizontalAlignment="Center" Margin="0,24,0,0" MinWidth="140" MinHeight="40" CornerRadius="20"
+                                AllowFocusWhenDisabled="True" Style="{StaticResource SpartaSecondaryAction}" AutomationProperties.Name="Cancel opening">
+                            <StackPanel Orientation="Horizontal" Spacing="8"><FontIcon Glyph="&#xE711;" FontSize="14"/><TextBlock Text="Cancel"/></StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <TextBlock Grid.Row="1" Text="Your secrets. Your infrastructure. Your control." FontSize="13" CharacterSpacing="20"
+                               TextWrapping="Wrap" TextAlignment="Center" Margin="0,16,0,0"/>
+                </Grid>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

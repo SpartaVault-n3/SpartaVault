@@ -1,0 +1,28 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Release" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/Application/">
+    <Project Path="src/SpartaVault/SpartaVault.csproj">
+      <Platform Project="x64" />
+    </Project>
+  </Folder>
+  <Folder Name="/Libraries/">
+    <Project Path="src/Sparta.Core/Sparta.Core.csproj">
+      <Platform Project="Any CPU" />
+    </Project>
+    <Project Path="src/Sparta.Kdbx/Sparta.Kdbx.csproj">
+      <Platform Project="Any CPU" />
+    </Project>
+    <Project Path="src/Sparta.Import/Sparta.Import.csproj">
+      <Platform Project="Any CPU" />
+    </Project>
+  </Folder>
+  <Folder Name="/Verification/">
+    <Project Path="src/Sparta.Verification/Sparta.Verification.csproj">
+      <Platform Project="Any CPU" />
+    </Project>
+  </Folder>
+</Solution>

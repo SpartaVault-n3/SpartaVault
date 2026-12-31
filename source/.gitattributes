@@ -1,0 +1,2 @@
+# Keeps every byte, including line endings, so that SOURCE-MANIFEST.sha256 holds after a checkout.
+* -text

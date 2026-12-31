@@ -1,0 +1,37 @@
+is_global = true
+
+# 1.1.9: the security rules built into the .NET SDK (no added dependency), as errors because every warning is an error.
+# The rules are named one by one: the "All" security mode also turns on data-flow rules (most of them for web servers) that
+# take many minutes on this code: build/Test-SecurityDataFlow.ps1 runs them separately. Exceptions are at the member they concern, with their reason. The test program is left out.
+
+# Native libraries from a fixed place (CWE-427)
+dotnet_diagnostic.CA5392.severity = warning
+dotnet_diagnostic.CA5393.severity = warning
+# Unsafe deserialization (CWE-502)
+dotnet_diagnostic.CA2300.severity = warning
+dotnet_diagnostic.CA2310.severity = warning
+dotnet_diagnostic.CA2315.severity = warning
+dotnet_diagnostic.CA2326.severity = warning
+# XML external entities and document types (CWE-611, CWE-776)
+dotnet_diagnostic.CA3061.severity = warning
+dotnet_diagnostic.CA3075.severity = warning
+dotnet_diagnostic.CA3076.severity = warning
+dotnet_diagnostic.CA3077.severity = warning
+dotnet_diagnostic.CA5366.severity = warning
+dotnet_diagnostic.CA5369.severity = warning
+dotnet_diagnostic.CA5370.severity = warning
+dotnet_diagnostic.CA5371.severity = warning
+dotnet_diagnostic.CA5372.severity = warning
+# Weak algorithms, modes, key sizes and randomness (CWE-327, CWE-326, CWE-338)
+dotnet_diagnostic.CA5350.severity = warning
+dotnet_diagnostic.CA5351.severity = warning
+dotnet_diagnostic.CA5358.severity = warning
+dotnet_diagnostic.CA5373.severity = warning
+dotnet_diagnostic.CA5379.severity = warning
+dotnet_diagnostic.CA5384.severity = warning
+dotnet_diagnostic.CA5385.severity = warning
+dotnet_diagnostic.CA5394.severity = warning
+# Transport security and certificate validation (CWE-295)
+dotnet_diagnostic.CA5359.severity = warning
+dotnet_diagnostic.CA5397.severity = warning
+dotnet_diagnostic.CA5398.severity = warning

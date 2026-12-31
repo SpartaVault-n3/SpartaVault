@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Parsers for third-party exports. They read untrusted, unencrypted input within fixed limits and produce a
+       neutral model; vault creation, encryption and saving stay in Sparta.Core. No package dependencies. -->
+  <PropertyGroup>
+    <!-- 1.1.9: arithmetic on sizes and positions from untrusted files fails instead of wrapping. -->
+    <DefineConstants>$(DefineConstants);SPARTA_IMPORT</DefineConstants>
+    <CheckForOverflowUnderflow>true</CheckForOverflowUnderflow>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Sparta.Kdbx/ClearingMemoryStream.cs" Link="ClearingMemoryStream.cs" />
+    <InternalsVisibleTo Include="Sparta.Verification" />
+  </ItemGroup>
+</Project>

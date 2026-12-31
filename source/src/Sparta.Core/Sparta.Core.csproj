@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="[10.0.16]" />
+    <ProjectReference Include="../Sparta.Kdbx/Sparta.Kdbx.csproj" />
+    <ProjectReference Include="../Sparta.Import/Sparta.Import.csproj" />
+    <InternalsVisibleTo Include="Sparta.Verification" />
+    <!-- D-095-13: EFF large word list (CC BY), lowercase words without hyphens. See docs/DEPENDENCIES.md. -->
+    <EmbeddedResource Include="Resources/eff_large_wordlist.txt" LogicalName="Sparta.Core.Resources.eff_large_wordlist.txt" />
+  </ItemGroup>
+</Project>
