@@ -5,6 +5,16 @@
 **The main goal of this project is to give you full control of your passwords, instead of relying on a third-party company to keep them.** You decide where
 your vault is stored, who can open it and when it is backed up.
 
+## ⬇ Download Sparta Vault 1.2.0 for Windows 11
+
+**[Download the setup program](https://github.com/SpartaVault-n3/SpartaVault/releases/download/V1.2.0/SpartaVault-1.2.0-win-x64-Setup.exe)** (145 MB, free, Public Preview)
+
+[Release notes and all files](https://github.com/SpartaVault-n3/SpartaVault/releases/tag/V1.2.0) · [Check your download](docs/FAQ.md#why-does-windows-warn-me-about-the-setup-file-and-how-do-i-check-my-download)
+
+The setup file is not code-signed yet, so Windows may show a warning. Check the file before you start it.
+
+## About Sparta Vault
+
 Sparta Vault is a password manager for Windows 11. Your passwords stay in one encrypted file that you keep: on your computer, in a
 folder that OneDrive, Google Drive, Dropbox or a similar service synchronizes, or on your own WebDAV server. There is no Sparta account and no Sparta cloud.
 
