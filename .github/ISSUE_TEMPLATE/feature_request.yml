@@ -1,0 +1,30 @@
+name: Suggest a feature
+description: An idea that would make Sparta Vault better.
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never upload your actual vault, passwords, master password, key file, TOTP secrets or unredacted diagnostic logs.**
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Nothing private
+      description: Everything here is public.
+      options:
+        - label: >-
+            I confirm that this report contains no passwords, one-time password (TOTP) secrets, keys or key files, vault files, server
+            credentials, personal data, or logs that I have not reviewed.
+          required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do?
+      description: Describe the need rather than the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it today?

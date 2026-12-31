@@ -1,0 +1,78 @@
+name: Report a bug
+description: Something does not work as described.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never upload your actual vault, passwords, master password, key file, TOTP secrets or unredacted diagnostic logs.**
+
+        **For a security problem, stop here** and use the [private form](https://github.com/SpartaVault-n3/SpartaVault/security/advisories/new).
+        The [user guide](https://github.com/SpartaVault-n3/SpartaVault/blob/main/docs/USER-GUIDE.md) and the
+        [FAQ](https://github.com/SpartaVault-n3/SpartaVault/blob/main/docs/FAQ.md) may have the answer already.
+        Support is voluntary: see the [support policy](https://github.com/SpartaVault-n3/SpartaVault/blob/main/SUPPORT.md).
+        Use a vault with invented entries to show the problem.
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Nothing private
+      description: Everything here is public.
+      options:
+        - label: >-
+            I confirm that this report contains no passwords, one-time password (TOTP) secrets, keys or key files, vault files, server
+            credentials, personal data, or logs that I have not reviewed.
+          required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Menu > Help > About Sparta Vault. The Build line helps too.
+      placeholder: "1.2.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: Press the Windows key + R, type winver and press Enter.
+      placeholder: "Windows 11, version 25H2"
+    validations:
+      required: true
+  - type: dropdown
+    id: storage
+    attributes:
+      label: Where is the vault?
+      options:
+        - This computer
+        - Cloud-synced folder
+        - WebDAV server (do not name it)
+        - Does not matter
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      placeholder: |
+        1. …
+        2. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Pictures or diagnostics (optional)
+      description: Only pictures of a vault with invented entries, and only lines of a log that you have read. Remove what is private.
