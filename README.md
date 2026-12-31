@@ -1,6 +1,11 @@
 # Sparta Vault
 
-A password manager for Windows 11. Your passwords stay in one encrypted file that you keep: on your computer, in a
+**Your secrets. Your infrastructure. Your control.**
+
+**The main goal of this project is to give you full control of your passwords, instead of relying on a third-party company to keep them.** You decide where
+your vault is stored, who can open it and when it is backed up.
+
+Sparta Vault is a password manager for Windows 11. Your passwords stay in one encrypted file that you keep: on your computer, in a
 folder that OneDrive, Google Drive, Dropbox or a similar service synchronizes, or on your own WebDAV server. There is no Sparta account and no Sparta cloud.
 
 **Status: Public Preview.** Version 1.2.0 is the first public version. Please tell us what does not work.
