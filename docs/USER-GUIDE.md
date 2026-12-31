@@ -95,7 +95,8 @@ time in **Settings > Security**.
 - **Open read-only:** look, but change nothing.
 - **Open local copy only:** for a WebDAV vault, work without contacting the server. Changes are kept and sent the next time you open the
   vault normally.
-- **Vault settings**, **Vault information** and **Remove from list**. Removing a vault from the list does not delete the file.
+- **Vault settings**, **Vault information** and **Remove from list**. Removing a vault from the list does not delete the file. While a vault is locked,
+  some of its settings cannot be changed: see [Current vault](#current-vault).
 
 ## 4. Master password, key file and Windows Hello
 
@@ -108,13 +109,14 @@ apart from the vault, for example on a USB stick. Any change to the file makes i
 > **Nobody can recover a lost master password or a lost key file.** If the vault needs both, losing one is enough to lose the vault. Keep
 > a copy of each in a safe place.
 
-**Windows Hello (optional).** Opens a vault on this computer with your PIN, face or fingerprint. Turn it on in **Vault settings >
-Authentication** while the vault is open. It needs a computer with a security chip (TPM) that Sparta Vault can verify.
+**Windows Hello (optional).** Opens a vault on this computer with your PIN, face or fingerprint. Unlock the vault, then turn
+it on in **Settings > [Current vault](#current-vault) > Authentication**. It needs a computer with a security chip (TPM) that Sparta Vault can verify.
 
 > **Windows Hello is a convenience. It does not replace the master password.** It works only on this computer and for your Windows
 > account. After a repair, a Windows reset or a new computer, you need the master password and the key file again.
 
-**Change them.** In **Vault settings > Authentication**, use **Change master password** or **Change key file**. Older recovery copies
+**Change them.** Unlock the vault. In **Settings > [Current vault](#current-vault) > Authentication**, use **Change master password** or
+**Change key file**. Older recovery copies
 and backups still open only with the old ones, so keep those until you no longer need the copies.
 
 ## 5. Entries
@@ -297,7 +299,25 @@ A vault on a server, on a network drive or in a cloud folder is not a backup by 
 | Password Settings | How new passwords are made |
 | Recovery Center | Earlier copies of the open vault |
 | Diagnostics | Logs for finding problems, how much they record and how long they are kept |
-| Current vault | Name, key, server and properties of the open vault |
+| Current vault (only while a vault is unlocked) | Name, key, server and properties of the open vault |
+
+### Current vault
+
+> **You do not see Current vault?** It is in **Settings** only while a vault is unlocked. Unlock your vault first, then open **Settings** again.
+
+**Settings > Current vault** opens the settings of the vault that is open, in a window of its own named **Current Vault Settings**:
+
+| Page | What you find |
+| --- | --- |
+| General | The name shown for the vault, and **Export KDBX** |
+| Authentication | Master password, key file and Windows Hello |
+| Synchronization | Where the vault is stored, and the WebDAV address, user name and password |
+| Properties | Details of the vault file |
+
+**Vault settings** in a vault's **⋯** menu on the vault list opens the same pages, also while the vault is locked. To change the master password or the key
+file, turn on Windows Hello, export the vault or see its properties, you have to unlock it first.
+
+### Good to know
 
 **Locking.** After the time you set, the vault locks and asks for its password or Windows Hello. A short time is safer on a computer that others can
 reach.
