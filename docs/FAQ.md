@@ -245,7 +245,7 @@ AI tools also report problems that do not exist. Please check a finding before y
 
 ### How can I protect my vault better?
 
-**Use a key file together with a strong master password.** Somebody who copies your vault and learns or guesses the master password still cannot open it
+**Use a strong master password and look after the key file.** Every vault that you create with Sparta Vault needs both. Somebody who copies your vault and learns or guesses the master password still cannot open it
 without the key file.
 
 **Never keep the key file in the same place as the vault.** That is the point of it: if both are in the same OneDrive, Google Drive or Dropbox account, or on
@@ -259,7 +259,8 @@ the same WebDAV server, whoever gets in there has both.
 | On this computer | On a USB drive | In the same folder |
 
 Keep a copy of the key file in another safe place, for example on a USB drive in a locked drawer. **Nobody can recover a lost key file**, and without it the
-vault cannot be opened. The [user guide](USER-GUIDE.md#4-master-password-key-file-and-windows-hello) shows how to add one.
+vault cannot be opened. The [user guide](USER-GUIDE.md#4-master-password-key-file-and-windows-hello) shows how to change it. A vault from another app may
+have no key file; Sparta Vault opens it, but cannot add one.
 
 ### Is technical support available?
 

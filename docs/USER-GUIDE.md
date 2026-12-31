@@ -69,7 +69,7 @@ A vault is one encrypted file (`.kdbx`) that holds all your entries. Select **Ne
    - **This computer:** a folder on this computer, or on a network drive that Windows can open.
    - **A cloud-synced folder:** a folder of OneDrive, Google Drive, Dropbox or iCloud Drive. That app copies the encrypted file.
    - **A WebDAV server:** your own server. See [chapter 8](#8-use-a-vault-on-several-computers).
-3. **Authentication:** choose a master password, and a key file if you want one. See [chapter 4](#4-master-password-key-file-and-windows-hello).
+3. **Authentication:** choose a master password, and generate or choose a key file. A new vault needs both. See [chapter 4](#4-master-password-key-file-and-windows-hello).
 4. **Encryption:** the suggested values (AES-256 and Argon2id) are right for almost everyone.
 
 > **Before you go on:** nobody can recover a lost master password or a lost key file. Write the master password down, copy the key
@@ -103,8 +103,10 @@ time in **Settings > Security**.
 **Master password.** Make it long. Several random words are easier to remember and to type than a short, complicated password. Use it
 for nothing else.
 
-**Key file (optional).** A small file with random data that is needed *together with* the master password. It helps only if it is kept
-apart from the vault, for example on a USB stick. Any change to the file makes it useless, so never edit it.
+**Key file.** A small file with random data that is needed *together with* the master password. Every vault that you create with Sparta Vault has one.
+It helps only if it is kept apart from the vault, for example on a USB stick. Any change to the file makes it useless, so never edit it.
+
+A vault from another app may have no key file. Sparta Vault opens it with the master password alone, but cannot add a key file to it.
 
 > **Nobody can recover a lost master password or a lost key file.** If the vault needs both, losing one is enough to lose the vault. Keep
 > a copy of each in a safe place.
@@ -274,7 +276,7 @@ Open **☰ > Export**.
 > attachments, history, your own fields or passkeys, so it is not a complete backup.
 
 To give someone only a part of your vault, use **Export to new vault…** in the menu of a group. The result is encrypted, with its own
-master password.
+master password and key file.
 
 ## 11. Back up your vault
 
