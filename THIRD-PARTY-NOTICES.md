@@ -28,6 +28,6 @@ These projects are not part of Sparta Vault. It owes them a lot.
 | --- | --- |
 | [KeePass](https://keepass.info/) | The KDBX file format and its public description |
 | [KeePassXC](https://github.com/keepassxreboot/keepassxc) | An independent app to test vaults with |
-| [Strongbox](https://github.com/strongbox-password-safe/Strongbox) and [KeePassium](https://github.com/keepassium/KeePassium) | Good examples of KDBX apps |
+| [Strongbox](https://github.com/strongbox-password-safe/Strongbox) | A good example of a KDBX app |
 
 Sparta Vault is independent. It is not affiliated with or endorsed by any of these projects or companies. Their names belong to their owners.

@@ -86,8 +86,7 @@ Sparta Vault builds on the work of others. Thank you to:
 
 - **[KeePass](https://keepass.info/)**, Dominik Reichl and contributors: for the KDBX file format and its public description.
 - **[KeePassXC](https://github.com/keepassxreboot/keepassxc)** and its team: for an excellent independent app to test our vaults with.
-- **[Strongbox](https://github.com/strongbox-password-safe/Strongbox)** and **[KeePassium](https://github.com/keepassium/KeePassium)**: for showing how
-  good KDBX apps can be on Apple devices.
+- **[Strongbox](https://github.com/strongbox-password-safe/Strongbox)**: for showing how good a KDBX app can be on Apple devices.
 - **[Bouncy Castle](https://www.bouncycastle.org/)**: for the C# cryptography library that provides Argon2, ChaCha20 and Salsa20 in Sparta Vault.
 - **[Electronic Frontier Foundation](https://www.eff.org/dice)** and Joseph Bonneau: for the word list behind our passphrases.
 - **Microsoft and the .NET community**: for [.NET](https://github.com/dotnet/runtime) and the
