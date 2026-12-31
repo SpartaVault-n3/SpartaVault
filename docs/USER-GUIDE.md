@@ -183,7 +183,7 @@ Search does not look into passwords, notes or your own fields. It does not find 
 - **One entry was changed by mistake.** Open its history and restore an earlier version. A vault keeps up to 10 older versions of
   each entry, and an old password stays in them until newer versions replace it.
 - **An entry or a group was deleted.** Look in **Recycle bin** and restore it. If the Recycle bin is turned off for a vault, deleting is
-  final. Emptying it is final too.
+  final. Emptying it is final too. To turn it on or off, unlock the vault and open **Settings > Security**.
 - **The whole vault should go back in time.** **Settings > Recovery Center** shows encrypted copies that Sparta Vault made before
   risky steps. Select one to see what would change, then **Restore this version**.
 
@@ -225,7 +225,7 @@ applies as for a cloud-synced folder: Sparta Vault does not overwrite it, and th
 
 You need a WebDAV server with an `https://` address. Sparta Vault does not provide one. Choose **A WebDAV server** when you create a
 vault, or **Add Existing Vault** and then the WebDAV choice for a vault that is already there. You can let Sparta Vault store the server password for your
-Windows account.
+Windows account. To replace or remove it later, unlock the vault and open **Settings > [Current vault](#current-vault) > Synchronization**.
 
 - **Synchronize:** happens after you save, about once a minute while the vault is open, and when you select **Synchronize**.
 - **Offline:** an encrypted copy on this computer opens without a connection. Your changes are sent later.

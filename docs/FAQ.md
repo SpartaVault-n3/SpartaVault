@@ -57,6 +57,8 @@ both, losing one is enough to lose the vault.
 ### Can I use Windows Hello instead of the master password?
 
 For daily use on this computer, yes. You still need the master password on another computer and after a repair or a reset.
+To turn it on, unlock the vault and open **Settings > Current vault > Authentication**. **Current vault** is in Settings only while a vault is unlocked: the
+[user guide](USER-GUIDE.md#current-vault) explains it.
 
 ### How do I back up and recover my vault?
 
