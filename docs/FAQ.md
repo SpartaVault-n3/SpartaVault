@@ -200,9 +200,45 @@ download the new setup file and run it. Your vaults and settings stay.
 
 ### Does the project guarantee that Sparta Vault is secure?
 
-No. Nobody can honestly guarantee that for any program. Vaults are encrypted with AES-256 or ChaCha20, and Argon2 slows down guessing the master
-password. That does not protect you on a computer that an attacker already controls, or against a weak master password. No outside company has audited
-the code.
+No. Nothing is perfect, and nobody can honestly guarantee that for any program. This is what we do to protect you:
+
+- **Quantum-resistant encryption of the vault file.** Vaults are encrypted with AES-256 or ChaCha20, both with 256-bit keys. Experts regard this kind of
+  encryption as resistant to the attacks known for future quantum computers. Argon2 slows down guessing the master password. This is about the vault
+  file: Windows Hello and the connection to a server use other methods, which belong to Windows.
+- **Development with security in mind.** We aim to follow good practices for secure development. The code is reviewed with the assistance of ChatGPT and
+  Claude and checked by automated tests, to help find and correct possible flaws. That reduces mistakes but cannot exclude them.
+- **Open source code.** You do not have to believe us: see the next question.
+
+No outside company has audited the code. And no password manager can protect you on a computer that an attacker already controls, or against a weak master
+password.
+
+### Can I inspect the code myself?
+
+Yes, please do. The source of each release is in [`source/`](../source/). Read it, or let your favorite AI tool inspect it, and share what you find:
+
+- **A possible security problem:** report it [in private](https://github.com/SpartaVault-n3/SpartaVault/security/advisories/new), never in public. See the
+  [security policy](../SECURITY.md).
+- **Anything else:** use [Discussions](https://github.com/SpartaVault-n3/SpartaVault/discussions) or the
+  [issue forms](https://github.com/SpartaVault-n3/SpartaVault/issues/new/choose).
+
+AI tools also report problems that do not exist. Please check a finding before you send it, and never give an AI tool your real vault, passwords or key file.
+
+### How can I protect my vault better?
+
+**Use a key file together with a strong master password.** Somebody who copies your vault and learns or guesses the master password still cannot open it
+without the key file.
+
+**Never keep the key file in the same place as the vault.** That is the point of it: if both are in the same OneDrive, Google Drive or Dropbox account, or on
+the same WebDAV server, whoever gets in there has both.
+
+| Vault | Key file: good | Key file: not good |
+| --- | --- | --- |
+| In a cloud folder | On each computer, outside every synchronized folder | In the same cloud service |
+| On a WebDAV server | On each computer | On the same server |
+| On this computer | On a USB drive | In the same folder |
+
+Keep a copy of the key file in another safe place, for example on a USB drive in a locked drawer. **Nobody can recover a lost key file**, and without it the
+vault cannot be opened. The [user guide](USER-GUIDE.md#4-master-password-key-file-and-windows-hello) shows how to add one.
 
 ### Is technical support available?
 
