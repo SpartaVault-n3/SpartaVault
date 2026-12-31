@@ -45,8 +45,13 @@ page, and GitHub sends you a message.
 
 ## Works with other apps
 
-Vaults use the open KDBX 4 format. Exchange of vaults was tested with KeePassXC 2.8.0 and KeePass 2.62. Other KDBX apps may work but were
-not tested with this version. Sparta Vault is an independent project. It is not affiliated with or endorsed by KeePass, KeePassXC,
+Vaults use the open KDBX 4 format. Exchange of vaults was tested with KeePassXC 2.8.0 and KeePass 2.62. Strongbox was used
+regularly for several weeks, but not tested extensively. Other KDBX apps may work but were not tested with this version.
+
+**iPhone, iPad and Mac:** in the opinion of this project, Strongbox is a great option there. Get it from the
+[Apple App Store](https://apps.apple.com/app/strongbox-password-safe/id897283731), or see its [project page](https://github.com/strongbox-password-safe/Strongbox).
+
+Sparta Vault is an independent project. It is not affiliated with or endorsed by KeePass, KeePassXC,
 Strongbox or any other project or company named here.
 
 ## Developed with the help of AI

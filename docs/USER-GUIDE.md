@@ -304,7 +304,7 @@ companies on the way, can then see that your computer contacted it. See the [pri
 | --- | --- |
 | The vault could not be opened; check the master password and key file | Check Caps Lock and the keyboard language. Use the original key file, not an edited one. |
 | The vault file could not be read | The file may be damaged. Open a copy from **Recovery Center** or your backup. |
-| Synchronization failed | Your changes are saved on this computer. Check the connection and select **Synchronize**. |
+| Synchronization failed (WebDAV server only) | Your changes are saved on this computer. Check the connection and select **Synchronize**. |
 | Windows Hello does not work any more | Use the master password and key file, then turn Windows Hello on again. |
 | Setup says that Microsoft's terms were declined | Nothing was installed. Start setup again if you want to accept them. |
 | The vault file is from an older app | Sparta Vault opens KDBX 4.0 and 4.1. Convert older files with KeePassXC or KeePass. |

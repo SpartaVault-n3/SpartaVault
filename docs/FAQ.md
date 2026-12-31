@@ -1,7 +1,7 @@
 # Frequently asked questions
 
 **Contents:** [About the project](#about-the-project) · [Your passwords](#your-passwords) · [Devices and other apps](#devices-and-other-apps) ·
-[Installing and updating](#installing-and-updating) · [Help and safety](#help-and-safety)
+[Only for WebDAV](#only-for-vaults-on-a-webdav-server) · [Installing and updating](#installing-and-updating) · [Help and safety](#help-and-safety)
 
 ## About the project
 
@@ -33,7 +33,8 @@ No. It uses the same open file format and is an independent project.
 
 ### Where are my passwords stored?
 
-In the vault file, in the place you chose. We never receive it. For a vault on your own server, an encrypted copy is also on your computer.
+In the vault file, in the place you chose: your computer, a cloud folder or your own WebDAV server. We never receive it. For a vault on a WebDAV server, an
+encrypted copy is also on your computer.
 
 ### Does Sparta Vault send my passwords to OpenAI or Anthropic?
 
@@ -73,36 +74,53 @@ The Archive keeps entries that you still want but rarely need. The Recycle bin h
 Yes. The program uses a connection only for a WebDAV server you set up and, if you turn them on, for website icons. Windows itself has connections of its
 own, for example to check new program files. The [privacy policy](../PRIVACY.md) lists the details.
 
+### Where can I keep my vault, and does it synchronize?
+
+| Your vault is | Who copies it to other computers | Does Sparta Vault synchronize it? |
+| --- | --- | --- |
+| On this computer only | Nobody | No |
+| In a folder of OneDrive, Google Drive, Dropbox, iCloud Drive or a similar service | That service's own app | No. For Sparta Vault it is an ordinary file |
+| On your own WebDAV server | Sparta Vault | **Yes** |
+
+Everything about **Synchronize**, synchronization errors and choosing between two versions is only for a vault on a WebDAV server. It has
+[its own section](#only-for-vaults-on-a-webdav-server).
+
 ### Can I keep my vault in OneDrive, Google Drive or Dropbox?
 
-Yes. Create the vault in a folder on your computer that the service's own Windows app synchronizes, or put an existing `.kdbx` file there and open it with
-**Add Existing Vault**. iCloud Drive and similar services work the same way. Sparta Vault does not connect to the service and does not need your
-sign-in: the service's app copies the file, which is encrypted.
+Yes. Create the vault in a folder on your computer that the service's app manages, or put an existing `.kdbx` file there and open it with **Add Existing
+Vault**. Sparta Vault does not connect to the service and does not need your sign-in. The service's app copies the file, which is encrypted.
 
 - **Keep the file on the computer.** In the service's app, choose to keep it available offline.
-- **Use one computer at a time.** Save, lock the vault, and wait until the service's app has finished before you open it on another computer.
-- **Changes from another computer** appear when you unlock the vault again. Before each save, Sparta Vault checks the file. If it was changed
-  elsewhere, it does not overwrite it: **the change you were saving is not kept.** Lock and unlock the vault, then make that change again.
-- **"Conflict" copies** that the service's app creates are not combined for you. Only a [WebDAV server](USER-GUIDE.md#8-use-a-vault-on-several-computers)
-  combines changes entry by entry.
+- **Use one computer at a time.** Save, lock the vault, and wait until the service's app has finished before you open it on another computer. You see the
+  other computer's changes when you unlock the vault.
+- **If the file was changed on another computer while your vault was open,** Sparta Vault does not overwrite it, and **the change you were saving is not
+  kept.** Lock and unlock the vault, then make that change again.
 - **Do not keep the key file in the same service**, and still make [independent backups](USER-GUIDE.md#11-back-up-your-vault).
 
 We have not tested every service and its app.
 
-### What happens if synchronization fails?
-
-Your changes are already saved, encrypted, on your computer. Sparta Vault tries again, or you select **Synchronize**. If two devices changed the same
-entry, it asks you which version to keep.
-
 ### Can I share vaults with my family?
 
-Yes, through a WebDAV server. Everybody needs the same master password and key file. There are no separate permissions for each person: who can open the
-vault can read and change everything in it. A good way is one vault for the family and one for each person.
+Yes. Everybody needs the same master password and key file. There are no separate permissions for each person: who can open the vault can read and change
+everything in it. A good way is one vault for the family and one for each person.
 
-### Can I use KeePassXC or Strongbox with the same vault?
+If several people change the vault, keep it on a [WebDAV server](#only-for-vaults-on-a-webdav-server), where Sparta Vault combines the changes. In a shared
+cloud folder, only one person at a time should have it open.
 
-Vaults use the open KDBX 4 format. We tested the exchange of vaults with KeePassXC 2.8.0 and KeePass 2.62 on Windows. Strongbox and other KDBX apps may work,
-but this version was not tested with them. Do not save the same vault in two apps at the same time.
+### I have an iPhone, iPad or Mac. Which app can I use there?
+
+Sparta Vault is only for Windows 11. In the opinion of this project, **Strongbox is a great option for iPhone, iPad and Mac.** It opens the same KDBX vaults.
+
+- [Strongbox in the Apple App Store](https://apps.apple.com/app/strongbox-password-safe/id897283731)
+- [Strongbox on GitHub](https://github.com/strongbox-password-safe/Strongbox)
+
+We have used Strongbox and Sparta Vault together regularly for several weeks, but have not tested the combination extensively. Strongbox is an independent
+product with its own terms and prices. The two projects are not connected.
+
+### Can I use KeePassXC, KeePass or another app with the same vault?
+
+Vaults use the open KDBX 4 format. We tested the exchange of vaults with KeePassXC 2.8.0 and KeePass 2.62 on Windows. Other KDBX apps may work, but were not
+tested. Do not have the same vault open for changes in two apps at the same time.
 
 ### Can I migrate from 1Password or Apple Passwords?
 
@@ -111,7 +129,8 @@ Yes. Sparta Vault reads 1Password's `.1pux` file and CSV files from Apple Passwo
 
 ### Does it work on a phone, a Mac or Windows 10?
 
-No, only on 64-bit Windows 11. The vault format is open, so another KDBX app may be able to open the same file there.
+No, only on 64-bit Windows 11. For Apple devices, see [which app you can use there](#i-have-an-iphone-ipad-or-mac-which-app-can-i-use-there). On other
+systems, another KDBX app may be able to open the same file.
 
 ### Can it fill in passwords in my browser?
 
@@ -120,6 +139,24 @@ No. Copy them, or open the website from the entry.
 ### Does it support passkeys?
 
 It keeps passkey data that is already in a vault, but cannot sign in with a passkey.
+
+## Only for vaults on a WebDAV server
+
+If your vault is only on your computer or in a cloud folder, you can skip this section.
+
+### When does Sparta Vault synchronize?
+
+After you save, about once a minute while the vault is open, and when you select **Synchronize**. Without a connection you continue with the encrypted copy
+on your computer, and your changes are sent later.
+
+### What happens if synchronization fails?
+
+Your changes are already saved, encrypted, on your computer. Sparta Vault tries again, or you select **Synchronize**.
+
+### What happens if two computers change the vault?
+
+If they changed different entries, both changes are kept. If they changed the same entry, Sparta Vault asks you which version to keep. The
+[user guide](USER-GUIDE.md#8-use-a-vault-on-several-computers) has the details.
 
 ## Installing and updating
 
