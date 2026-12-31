@@ -6,7 +6,10 @@ OpenAI ChatGPT, OpenAI Codex, Anthropic Claude and Claude Code.
 These tools have contributed to software design, source-code generation, testing, documentation, technical research, security analysis and the
 creation of visual assets.
 
-The project is directed by its product owner, who establishes requirements, reviews development results and approves official releases.
+Project leadership and technical direction rest with the creator, who serves as product owner, system architect and active contributor. The creator
+developed several of the early modules with the assistance of ChatGPT and designed major parts of the application, including the WebDAV integration,
+the replacement of C and other libraries with .NET 10, and the adoption of WinUI 3 for the Windows user interface. The creator also reviews
+AI-generated code and development results, and approves every official release.
 
 AI-assisted development may produce incomplete, incorrect, insecure or otherwise unsuitable results. Although Sparta Vault undergoes
 development review, automated testing and security validation, these activities do not guarantee that the software is free from defects,

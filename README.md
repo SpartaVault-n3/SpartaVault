@@ -71,9 +71,9 @@ Strongbox or any other project or company named here.
 
 ## Developed with the help of AI
 
-Sparta Vault was developed with substantial assistance from OpenAI ChatGPT, OpenAI Codex, Anthropic Claude and Claude Code. Its product owner sets the
-requirements, reviews the results and approves each release. Neither company sponsors, endorses, audits or supports it. **The program itself uses no AI
-service.** [Read more](AI-DEVELOPMENT.md)
+Sparta Vault was developed with substantial assistance from OpenAI ChatGPT, OpenAI Codex, Anthropic Claude and Claude Code. Its creator
+serves as product owner, system architect and active contributor, reviews AI-generated code and approves each release. Neither company sponsors,
+endorses, audits or supports it. **The program itself uses no AI service.** [Read more](AI-DEVELOPMENT.md)
 
 ## Source code, license and policies
 

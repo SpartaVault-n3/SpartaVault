@@ -21,7 +21,8 @@ Microsoft components it uses. Those components are Microsoft's own and not open 
 
 ### Was Sparta Vault developed using AI?
 
-Yes, with substantial help from OpenAI ChatGPT, OpenAI Codex, Anthropic Claude and Claude Code. A person sets the requirements and approves each release.
+Yes, with substantial help from OpenAI ChatGPT, OpenAI Codex, Anthropic Claude and Claude Code. Its creator leads the
+design, developed several early modules with AI assistance, reviews AI-generated code and approves each release.
 Tests and reviews reduce mistakes but cannot exclude them. Neither company sponsors, endorses or supports Sparta Vault.
 [Read more](../AI-DEVELOPMENT.md)
 
