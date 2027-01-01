@@ -60,17 +60,60 @@ stay on the computer. Delete them yourself only when you are sure that you no lo
 
 ## 2. Create your first vault
 
-A vault is one encrypted file (`.kdbx`) that holds all your entries. Select **New Vault** and follow the four steps.
+A vault is one encrypted file (`.kdbx`) that holds all your entries. Select **New Vault** and follow the four steps. **Next** and **Previous** move between
+them, and nothing is written until you select **Create vault** in the last step. Only a key file that you generate is saved at once.
 
-![Create Vault, the first step](images/02-new-vault.png)
+### Step 1: Vault
 
-1. **Vault:** give it a name.
-2. **Storage:** choose where the file lives.
-   - **This computer:** a folder on this computer, or on a network drive that Windows can open.
-   - **A cloud-synced folder:** a folder of OneDrive, Google Drive, Dropbox or iCloud Drive. That app copies the encrypted file.
-   - **A WebDAV server:** your own server. See [chapter 8](#8-use-a-vault-on-several-computers).
-3. **Authentication:** choose a master password, and generate or choose a key file. A new vault needs both. See [chapter 4](#4-master-password-key-file-and-windows-hello).
-4. **Encryption:** the suggested values (AES-256 and Argon2id) are right for almost everyone.
+![Create Vault, step 1: the name and Remember this vault on this device](images/02-new-vault.png)
+
+- **Vault name:** also becomes the name of the file.
+- **Remember this vault on this device:** keeps the vault in the list on the start screen, so that you open it with one click. Without it, you find the
+  file yourself each time with **Add Existing Vault**. Passwords are not part of the list. For a
+  vault on a WebDAV server it is always on.
+
+### Step 2: Storage
+
+![Create Vault, step 2: where the vault is stored](images/15-create-storage.png)
+
+Choose where the file lives. **Choose folder** changes the folder.
+
+- **This computer:** a folder on this computer, or on a network drive that Windows can open.
+- **A cloud-synced folder:** a folder of OneDrive, Google Drive, Dropbox or iCloud Drive. That app copies the encrypted file.
+- **A WebDAV server:** your own server. See [chapter 8](#8-use-a-vault-on-several-computers).
+
+### Step 3: Authentication
+
+A new vault needs a master password **and** a key file. [Chapter 4](#4-master-password-key-file-and-windows-hello) explains both.
+
+![Create Vault, step 3: the master password, the key file and its options](images/16-create-authentication.png)
+
+**First, the master password.** Type it twice. The meter shows how strong it is.
+
+**Next, the key file.** Use one of these buttons:
+
+| Button | Use it when |
+| --- | --- |
+| **Generate key file** | You have no key file yet. Windows asks where to save it and suggests a name such as `Home key 2027-01-31.key`. An existing key file is never replaced |
+| **Choose key file** | You already have one, for example the key file of another vault of yours |
+
+Save the key file apart from the vault, for example on a USB drive, and make a copy of it.
+
+**Last, decide how you want to open the vault on this computer.** Both boxes are optional, and you can turn on only one of them. They are available
+only if you chose **Remember this vault on this device** in step 1.
+
+| Choice | What it does | What you need to open the vault |
+| --- | --- | --- |
+| Neither | Sparta Vault does not remember where the key file is | The master password, and you choose the key file each time |
+| **Remember the key file location with this vault** | Remembers only *where* the key file is, not its contents | The master password. The key file must still be there: connect the USB drive first |
+| **Keep a protected key file copy on this computer** | Keeps a copy that is protected for your Windows account | The master password. The original key file is not needed on this computer |
+
+The protected copy is the most convenient choice, but then the key file is on the same computer as the vault and protects it less. It is not a backup: keep
+the original key file.
+
+### Step 4: Encryption
+
+The suggested values (AES-256 and Argon2id) are right for almost everyone. Select **Create vault**.
 
 > **Before you go on:** nobody can recover a lost master password or a lost key file. Write the master password down, copy the key
 > file, and keep both in a safe place away from this computer.
@@ -79,18 +122,76 @@ A vault is one encrypted file (`.kdbx`) that holds all your entries. Select **Ne
 
 ![The Vault locked screen](images/01-vault-locked.png)
 
-The vault you opened last is already selected: press Enter or select **Open Vault**. You can also double-click any vault in the list. For a
-vault that is not listed, select **Add Existing Vault**.
+- **The vault is in the list:** [open a remembered vault](#open-a-remembered-vault).
+- **The vault is not in the list,** for example because it comes from another computer or another app: [add an existing vault](#add-an-existing-vault).
 
-![Unlock Vault](images/03-unlock.png)
+### Open a remembered vault
 
-Type the master password, choose the key file if the vault has one, and select **Unlock**. While the vault opens, Sparta Vault shows what
-it is doing. **Cancel** stops it and changes nothing.
+The vault you opened last is already selected: press Enter or select **Open Vault**. You can also double-click any vault in the list.
+
+![Unlock Vault, with a remembered key file](images/03-unlock.png)
+
+Type the master password, look at the key file line, and select **Unlock**. The eye button shows what you typed.
+
+| The key file line says | What to do |
+| --- | --- |
+| **Key file selected** | Nothing. Sparta Vault remembers where the key file is |
+| **Protected key file configured** | Nothing. Sparta Vault uses the protected copy on this computer |
+| **Key file required** | Select **Choose key file**, or **Change key file**, and pick your key file. If it is on a USB drive, connect the drive first |
+| **Protected key file unavailable** | The protected copy cannot be used. Select **Choose key file** and pick your original key file |
+| **No key file selected** | Nothing, if the vault has no key file. Otherwise select **Choose key file** |
+
+![Unlock Vault, when the key file has to be chosen](images/21-unlock-key-required.png)
+
+While the vault opens, Sparta Vault shows what it is doing. **Cancel** stops it and changes nothing.
+
+To stop choosing the key file each time, unlock the vault and open **Settings > [Current vault](#current-vault) > Authentication**. There, use one of these:
+
+- **Choose key file**, then **Save settings:** remembers where the key file is.
+- **Import protected copy:** asks you to unlock once more with the original key file, and can then keep a protected copy on this computer.
+
+### Add an existing vault
+
+Use this for a `.kdbx` file that you already have.
+
+1. Select **Add Existing Vault**, then where the vault is: **Local device** or **WebDAV**. **Local device** is also right for a cloud-synced folder and a
+   network drive. For WebDAV, see [chapter 8](#a-webdav-server).
+
+   ![Add Existing Vault: choose where the vault is stored](images/17-add-existing-vault.png)
+
+2. Select **Continue** and pick the `.kdbx` file. The unlock screen appears. **It does not show the key file at first:**
+
+   ![Unlock Vault with Authentication options closed](images/18-authentication-options-closed.png)
+
+3. **If the vault has a key file, select Authentication options.** The line opens and shows the key file choices:
+
+   ![Unlock Vault with Authentication options open and a key file selected](images/19-authentication-options-open.png)
+
+   | Option | What it does |
+   | --- | --- |
+   | **Use a master password** | Leave it on. Turn it off only for a vault from another app that opens with a key file alone |
+   | **Choose key file** | Pick the key file of this vault. Its name then appears under **Key file selected** |
+   | **Use no key file** | Takes back your choice of a key file |
+   | **Remember this key file location** | Next time, Sparta Vault already knows where the key file is. It remembers the location, not the contents |
+   | **Keep a protected copy on this computer** | Only for a vault on a WebDAV server. Keeps a copy of the key file that is protected for your Windows account |
+
+4. Type the master password and select **Unlock**.
+5. Sparta Vault asks **Remember this vault?** Select **Remember vault** to keep it in the list on the start screen. Otherwise you add it again next time,
+   and the key file location is not remembered either.
+
+   ![Remember this vault?](images/20-remember-vault.png)
+
+> **The vault does not open, and the password is right?** Look under **Authentication options** first. Without its key file, a vault that needs one shows
+> "Vault unlock failed. Check the master password and key file."
+
+### Lock a vault
 
 **Lock** closes the vault at once. It also locks by itself when you lock Windows and after five minutes without use; you can change the
 time in **Settings > Security**.
 
-**Options for one session.** Right-click a vault in the list, or select **⋯**:
+### Options for one session
+
+Right-click a vault in the list, or select **⋯**:
 
 - **Open read-only:** look, but change nothing.
 - **Open local copy only:** for a WebDAV vault, work without contacting the server. Changes are kept and sent the next time you open the
