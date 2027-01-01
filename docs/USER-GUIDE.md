@@ -6,17 +6,21 @@ For version 1.2.0. All names and accounts in the pictures are invented.
 
 1. [Install, update and remove](#1-install-update-and-remove)
 2. [Create your first vault](#2-create-your-first-vault)
-3. [Open and lock a vault](#3-open-and-lock-a-vault)
-4. [Master password, key file and Windows Hello](#4-master-password-key-file-and-windows-hello)
-5. [Entries](#5-entries)
-6. [Find and organize](#6-find-and-organize)
-7. [Undo a mistake: history, Recycle bin and Recovery Center](#7-undo-a-mistake-history-recycle-bin-and-recovery-center)
-8. [Use a vault on several computers](#8-use-a-vault-on-several-computers)
-9. [Bring entries in](#9-bring-entries-in)
-10. [Take entries out](#10-take-entries-out)
-11. [Back up your vault](#11-back-up-your-vault)
-12. [Settings](#12-settings)
-13. [If something goes wrong](#13-if-something-goes-wrong)
+3. [Open a vault](#3-open-a-vault)
+   - [3.1 Open a remembered vault](#31-open-a-remembered-vault)
+   - [3.2 Add an existing vault](#32-add-an-existing-vault)
+   - [3.3 Options for one session](#33-options-for-one-session)
+4. [Lock a vault](#4-lock-a-vault)
+5. [Master password, key file and Windows Hello](#5-master-password-key-file-and-windows-hello)
+6. [Entries](#6-entries)
+7. [Find and organize](#7-find-and-organize)
+8. [Undo a mistake: history, Recycle bin and Recovery Center](#8-undo-a-mistake-history-recycle-bin-and-recovery-center)
+9. [Use a vault on several computers](#9-use-a-vault-on-several-computers)
+10. [Bring entries in](#10-bring-entries-in)
+11. [Take entries out](#11-take-entries-out)
+12. [Back up your vault](#12-back-up-your-vault)
+13. [Settings](#13-settings)
+14. [If something goes wrong](#14-if-something-goes-wrong)
 
 ## 1. Install, update and remove
 
@@ -53,7 +57,7 @@ quick. Then a welcome screen tells you the most important things. It appears onc
 ![About Sparta Vault](images/14-about.png)
 
 **Update.** Lock your vault, close Sparta Vault and run the newer setup file. Your vaults and settings stay. Make a backup first
-([chapter 11](#11-back-up-your-vault)).
+([chapter 12](#12-back-up-your-vault)).
 
 **Remove.** Windows **Settings > Apps > Installed apps > Sparta Vault > Uninstall**. Your vaults, key files, settings and recovery copies
 stay on the computer. Delete them yourself only when you are sure that you no longer need them.
@@ -80,11 +84,11 @@ Choose where the file lives. **Choose folder** changes the folder.
 
 - **This computer:** a folder on this computer, or on a network drive that Windows can open.
 - **A cloud-synced folder:** a folder of OneDrive, Google Drive, Dropbox or iCloud Drive. That app copies the encrypted file.
-- **A WebDAV server:** your own server. See [chapter 8](#8-use-a-vault-on-several-computers).
+- **A WebDAV server:** your own server. See [chapter 9](#9-use-a-vault-on-several-computers).
 
 ### Step 3: Authentication
 
-A new vault needs a master password **and** a key file. [Chapter 4](#4-master-password-key-file-and-windows-hello) explains both.
+A new vault needs a master password **and** a key file. [Chapter 5](#5-master-password-key-file-and-windows-hello) explains both.
 
 ![Create Vault, step 3: the master password, the key file and its options](images/16-create-authentication.png)
 
@@ -118,14 +122,14 @@ The suggested values (AES-256 and Argon2id) are right for almost everyone. Selec
 > **Before you go on:** nobody can recover a lost master password or a lost key file. Write the master password down, copy the key
 > file, and keep both in a safe place away from this computer.
 
-## 3. Open and lock a vault
+## 3. Open a vault
 
 ![The Vault locked screen](images/01-vault-locked.png)
 
-- **The vault is in the list:** [open a remembered vault](#open-a-remembered-vault).
-- **The vault is not in the list,** for example because it comes from another computer or another app: [add an existing vault](#add-an-existing-vault).
+- **The vault is in the list:** see [3.1 Open a remembered vault](#31-open-a-remembered-vault).
+- **The vault is not in the list,** for example because it comes from another computer or another app: see [3.2 Add an existing vault](#32-add-an-existing-vault).
 
-### Open a remembered vault
+### 3.1 Open a remembered vault
 
 The vault you opened last is already selected: press Enter or select **Open Vault**. You can also double-click any vault in the list.
 
@@ -150,12 +154,12 @@ To stop choosing the key file each time, unlock the vault and open **Settings > 
 - **Choose key file**, then **Save settings:** remembers where the key file is.
 - **Import protected copy:** asks you to unlock once more with the original key file, and can then keep a protected copy on this computer.
 
-### Add an existing vault
+### 3.2 Add an existing vault
 
 Use this for a `.kdbx` file that you already have.
 
 1. Select **Add Existing Vault**, then where the vault is: **Local device** or **WebDAV**. **Local device** is also right for a cloud-synced folder and a
-   network drive. For WebDAV, see [chapter 8](#a-webdav-server).
+   network drive. For WebDAV, see [chapter 9](#a-webdav-server).
 
    ![Add Existing Vault: choose where the vault is stored](images/17-add-existing-vault.png)
 
@@ -184,12 +188,7 @@ Use this for a `.kdbx` file that you already have.
 > **The vault does not open, and the password is right?** Look under **Authentication options** first. Without its key file, a vault that needs one shows
 > "Vault unlock failed. Check the master password and key file."
 
-### Lock a vault
-
-**Lock** closes the vault at once. It also locks by itself when you lock Windows and after five minutes without use; you can change the
-time in **Settings > Security**.
-
-### Options for one session
+### 3.3 Options for one session
 
 Right-click a vault in the list, or select **⋯**:
 
@@ -199,7 +198,12 @@ Right-click a vault in the list, or select **⋯**:
 - **Vault settings**, **Vault information** and **Remove from list**. Removing a vault from the list does not delete the file. While a vault is locked,
   some of its settings cannot be changed: see [Current vault](#current-vault).
 
-## 4. Master password, key file and Windows Hello
+## 4. Lock a vault
+
+**Lock** closes the vault at once. Sparta Vault also locks it by itself when you lock Windows and after five minutes without use; you can change the
+time in **Settings > Security**.
+
+## 5. Master password, key file and Windows Hello
 
 **Master password.** Make it long. Several random words are easier to remember and to type than a short, complicated password. Use it
 for nothing else.
@@ -222,7 +226,7 @@ it on in **Settings > [Current vault](#current-vault) > Authentication**. It nee
 **Change key file**. Older recovery copies
 and backups still open only with the old ones, so keep those until you no longer need the copies.
 
-## 5. Entries
+## 6. Entries
 
 ![A vault with an entry selected](images/04-workspace.png)
 
@@ -256,7 +260,7 @@ to a folder makes a copy that is *not* encrypted.
 
 ![Password Health](images/06-password-health.png)
 
-## 6. Find and organize
+## 7. Find and organize
 
 - **Search:** press Ctrl+F and type part of a title, user name, website or tag.
 - **Tags:** words you give to entries. Type `#` in the search box to choose one.
@@ -281,7 +285,7 @@ Search does not look into passwords, notes or your own fields. It does not find 
 
 **Archive or Recycle bin?** The Archive keeps what you still want but rarely need. The Recycle bin holds what you want to get rid of, until you empty it.
 
-## 7. Undo a mistake: history, Recycle bin and Recovery Center
+## 8. Undo a mistake: history, Recycle bin and Recovery Center
 
 - **One entry was changed by mistake.** Open its history and restore an earlier version. A vault keeps up to 10 older versions of
   each entry, and an old password stays in them until newer versions replace it.
@@ -294,9 +298,9 @@ Search does not look into passwords, notes or your own fields. It does not find 
 
 **Limits.** Sparta Vault normally keeps the five newest recovery copies, on the same computer as the vault. They do not help when the
 computer is lost, and they open only with the master password and key file of that time. They are not a backup: see
-[chapter 11](#11-back-up-your-vault).
+[chapter 12](#12-back-up-your-vault).
 
-## 8. Use a vault on several computers
+## 9. Use a vault on several computers
 
 There are three ways:
 
@@ -341,7 +345,7 @@ Windows account. To replace or remove it later, unlock the vault and open **Sett
 change can be overwritten. Sparta Vault checks every upload afterwards and keeps recovery copies. Avoid saving on two devices in the same
 second.
 
-## 9. Bring entries in
+## 10. Bring entries in
 
 Open **☰ > Import**.
 
@@ -361,7 +365,7 @@ group. The other vault is only read.
 > **An exported CSV or 1Password file is not protected.** Anyone who opens it can read every password. Delete it right after the import,
 > empty the Windows Recycle Bin, and check that no backup or cloud folder kept a copy.
 
-## 10. Take entries out
+## 11. Take entries out
 
 Open **☰ > Export**.
 
@@ -379,7 +383,7 @@ Open **☰ > Export**.
 To give someone only a part of your vault, use **Export to new vault…** in the menu of a group. The result is encrypted, with its own
 master password and key file.
 
-## 11. Back up your vault
+## 12. Back up your vault
 
 1. Every month, and after big changes, use **☰ > Export > Encrypted KDBX** to a USB disk or another place away from the computer.
 2. Keep the written master password and a copy of the key file somewhere else, not beside the backup.
@@ -389,7 +393,7 @@ master password and key file.
 
 A vault on a server, on a network drive or in a cloud folder is not a backup by itself: a mistake travels to every copy.
 
-## 12. Settings
+## 13. Settings
 
 ![Settings](images/09-settings.png)
 
@@ -431,7 +435,7 @@ Read a log before you give it to someone.
 **Website icons are off at first.** If you turn them on, saving an entry asks that website for its small picture. The website, and
 companies on the way, can then see that your computer contacted it. See the [privacy policy](../PRIVACY.md).
 
-## 13. If something goes wrong
+## 14. If something goes wrong
 
 | What you see | What to do |
 | --- | --- |

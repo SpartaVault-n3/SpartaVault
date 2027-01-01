@@ -64,7 +64,7 @@ To turn it on, unlock the vault and open **Settings > Current vault > Authentica
 
 Use **☰ > Export > Encrypted KDBX** regularly and keep the copy in another place. To recover, copy the file to your computer and select **Add Existing
 Vault**. For a small mistake, look first at the entry's history, the Recycle bin and the **Recovery Center**. The
-[user guide](USER-GUIDE.md#11-back-up-your-vault) has the steps.
+[user guide](USER-GUIDE.md#12-back-up-your-vault) has the steps.
 
 ### What is the difference between Archive and Recycle Bin?
 
@@ -100,7 +100,7 @@ Vault**. Sparta Vault does not connect to the service and does not need your sig
   other computer's changes when you unlock the vault.
 - **If the file was changed on another computer while your vault was open,** Sparta Vault does not overwrite it, and **the change you were saving is not
   kept.** Lock and unlock the vault, then make that change again.
-- **Do not keep the key file in the same service**, and still make [independent backups](USER-GUIDE.md#11-back-up-your-vault).
+- **Do not keep the key file in the same service**, and still make [independent backups](USER-GUIDE.md#12-back-up-your-vault).
 
 We have not tested every service and its app.
 
@@ -115,7 +115,7 @@ signs in to the network drive; Sparta Vault does not ask for that password.
 - **Use one computer at a time.** Save and lock the vault before you open it on another computer.
 - **If the file was changed on another computer while your vault was open,** Sparta Vault does not overwrite it, and **the change you were saving is not
   kept.** Lock and unlock the vault, then make that change again.
-- **Do not keep the key file on the same network drive**, and still make [independent backups](USER-GUIDE.md#11-back-up-your-vault).
+- **Do not keep the key file on the same network drive**, and still make [independent backups](USER-GUIDE.md#12-back-up-your-vault).
 
 We have not tested every NAS and server.
 
@@ -145,7 +145,7 @@ tested. Do not have the same vault open for changes in two apps at the same time
 ### Can I migrate from 1Password or Apple Passwords?
 
 Yes. Sparta Vault reads 1Password's `.1pux` file and CSV files from Apple Passwords and several other apps. The
-[user guide](USER-GUIDE.md#9-bring-entries-in) has the steps. Delete the exported file afterwards: it is not protected.
+[user guide](USER-GUIDE.md#10-bring-entries-in) has the steps. Delete the exported file afterwards: it is not protected.
 
 ### Does it work on a phone, a Mac or Windows 10?
 
@@ -176,7 +176,7 @@ Your changes are already saved, encrypted, on your computer. Sparta Vault tries 
 ### What happens if two computers change the vault?
 
 If they changed different entries, both changes are kept. If they changed the same entry, Sparta Vault asks you which version to keep. The
-[user guide](USER-GUIDE.md#8-use-a-vault-on-several-computers) has the details.
+[user guide](USER-GUIDE.md#9-use-a-vault-on-several-computers) has the details.
 
 ## Installing and updating
 
@@ -259,7 +259,7 @@ the same WebDAV server, whoever gets in there has both.
 | On this computer | On a USB drive | In the same folder |
 
 Keep a copy of the key file in another safe place, for example on a USB drive in a locked drawer. **Nobody can recover a lost key file**, and without it the
-vault cannot be opened. The [user guide](USER-GUIDE.md#4-master-password-key-file-and-windows-hello) shows how to change it. A vault from another app may
+vault cannot be opened. The [user guide](USER-GUIDE.md#5-master-password-key-file-and-windows-hello) shows how to change it. A vault from another app may
 have no key file; Sparta Vault opens it, but cannot add one.
 
 ### Is technical support available?
